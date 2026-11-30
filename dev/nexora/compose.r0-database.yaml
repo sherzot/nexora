@@ -1,0 +1,66 @@
+# Owner-approved local transport preflight; no operational schema or authority.
+name: nexora
+services:
+  postgres-r0:
+    profiles: ["r0-db"]
+    image: sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
+    pull_policy: never
+    restart: "no"
+    user: postgres
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 128
+    shm_size: 64m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=67108864,mode=1777
+    volumes:
+      - type: volume
+        source: r0_registry_data
+        target: /var/lib/postgresql/data
+    networks:
+      r0_transport: {}
+      r0_host:
+        gw_priority: 1
+    ports: ["127.0.0.1::5432"]
+    entrypoint: ["/bin/sh"]
+    command:
+      - -ec
+      - |
+        umask 077
+        if test ! -s /var/lib/postgresql/data/PG_VERSION; then
+          initdb -D /var/lib/postgresql/data --auth-local=peer --auth-host=reject --encoding=UTF8 --no-locale --data-checksums
+        fi
+        test "$$(cat /var/lib/postgresql/data/PG_VERSION)" = 17
+        touch /var/lib/postgresql/data/bootstrap.awaiting-material
+        count=0
+        while test ! -f /var/lib/postgresql/data/transport.ready; do
+          test "$$count" -lt 60
+          count=$$((count + 1))
+          sleep 1
+        done
+        exec postgres -D /var/lib/postgresql/data -c listen_addresses=0.0.0.0 -c unix_socket_directories=/tmp -c ssl=on -c ssl_cert_file=server.crt -c ssl_key_file=server.key -c ssl_min_protocol_version=TLSv1.3 -c ssl_max_protocol_version=TLSv1.3 -c password_encryption=scram-sha-256 -c shared_buffers=32MB -c max_connections=8 -c max_wal_size=128MB -c fsync=on -c synchronous_commit=on -c full_page_writes=on -c log_statement=none -c log_min_error_statement=panic
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "/tmp", "-U", "postgres", "-d", "postgres", "-t", "2"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+      start_period: 3s
+    stop_grace_period: 10s
+networks:
+  r0_host:
+    name: nexora_r0_host
+    external: true
+  r0_transport:
+    name: nexora_r0_transport
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: 127.0.0.1
+volumes:
+  r0_registry_data:
+    name: nexora_r0_registry_data
