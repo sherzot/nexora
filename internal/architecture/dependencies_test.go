@@ -32,6 +32,7 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
+		"cmd/r0-db-check": {module + "internal/platform/postgrescheck": true},
 		"cmd/nexora": {
 			module + "internal/platform/config":     true,
 			module + "internal/platform/httpserver": true,
@@ -96,6 +97,7 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	// Narrow mechanisms for the new developer-only slice. These do not widen
 	// any existing Runtime, identity, HTTP skeleton or demo package permission.
 	probeStandard := map[string]map[string]bool{
+		"cmd/r0-db-check":                 {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true},
 		"internal/localidentity":          {"context": true, "errors": true, "strings": true, "unicode": true, "unicode/utf8": true},
 		"internal/platform/localidentity": {"context": true, "net": true},
 		"internal/platform/localpeer": {
@@ -126,6 +128,7 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		},
 	}
 	probeTestStandard := map[string]map[string]bool{
+		"cmd/r0-db-check":                 {"bytes": true, "strings": true, "testing": true},
 		"internal/localidentity":          {"encoding/json": true, "sync/atomic": true, "testing": true},
 		"internal/platform/localidentity": {"errors": true, "io": true, "os": true, "path/filepath": true, "testing": true, "time": true},
 		"internal/platform/localpeer":     {"io": true, "os": true, "path/filepath": true, "sync": true, "testing": true, "time": true},
