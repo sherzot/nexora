@@ -32,7 +32,9 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
-		"cmd/r0-db-check": {module + "internal/platform/postgrescheck": true},
+		"internal/platform/localregistry": {module + "internal/localidentity": true, "github.com/jackc/pgx/v5/pgconn": true},
+		"cmd/r0-identity-check":           {module + "internal/localidentity": true, module + "internal/platform/localidentity": true, module + "internal/platform/localregistry": true},
+		"cmd/r0-db-check":                 {module + "internal/platform/postgrescheck": true},
 		"cmd/nexora": {
 			module + "internal/platform/config":     true,
 			module + "internal/platform/httpserver": true,
@@ -97,6 +99,8 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	// Narrow mechanisms for the new developer-only slice. These do not widen
 	// any existing Runtime, identity, HTTP skeleton or demo package permission.
 	probeStandard := map[string]map[string]bool{
+		"internal/platform/localregistry": {"bytes": true, "context": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/hex": true, "encoding/pem": true, "errors": true, "net": true, "os": true, "strconv": true, "strings": true, "sync/atomic": true, "time": true},
+		"cmd/r0-identity-check":           {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "net": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true, "time": true},
 		"cmd/r0-db-check":                 {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true},
 		"internal/localidentity":          {"context": true, "errors": true, "strings": true, "unicode": true, "unicode/utf8": true},
 		"internal/platform/localidentity": {"context": true, "net": true},
@@ -128,6 +132,8 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		},
 	}
 	probeTestStandard := map[string]map[string]bool{
+		"internal/platform/localregistry": {"crypto/ecdsa": true, "crypto/elliptic": true, "crypto/rand": true, "encoding/json": true, "math/big": true, "testing": true},
+		"cmd/r0-identity-check":           {"testing": true, "strings": true},
 		"cmd/r0-db-check":                 {"bytes": true, "strings": true, "testing": true},
 		"internal/localidentity":          {"encoding/json": true, "sync/atomic": true, "testing": true},
 		"internal/platform/localidentity": {"errors": true, "io": true, "os": true, "path/filepath": true, "testing": true, "time": true},
