@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -81,12 +82,95 @@ func c35Dump(t *testing.T, root string) (string, ID) {
 	}
 	return path, hash
 }
+
+// Reviewed identities from the pinned PostgreSQL17 C35 schema. Dump IDs and
+// catalog/object OIDs vary between fresh databases; descriptors must not vary.
+// This gates object identity, not SQL bodies or ACL contents: the separately
+// reviewed source and pinned archive bytes remain required before restore.
+const c35TOCDescriptors = `SCHEMA - c34_runtime nexora_c35_runtime_owner
+ACL - SCHEMA c34_runtime nexora_c35_runtime_owner
+SCHEMA - c34_tenant nexora_c35_tenant_owner
+ACL - SCHEMA c34_tenant nexora_c35_tenant_owner
+FUNCTION c34_runtime finish(text, text, bytea, bytea, bytea, bytea, bytea, bigint, bytea) nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION finish(a text, p text, t bytea, i bytea, g bytea, rid bytea, eid bytea, seq bigint, prep bytea) nexora_c35_runtime_owner
+FUNCTION c34_runtime guard_request() nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION guard_request() nexora_c35_runtime_owner
+FUNCTION c34_runtime inspect(text, text, bytea, bytea, bytea) nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION inspect(a text, p text, t bytea, i bytea, g bytea) nexora_c35_runtime_owner
+FUNCTION c34_runtime issue(text, text, bytea, bytea) nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION issue(a text, p text, t bytea, g bytea) nexora_c35_runtime_owner
+FUNCTION c34_runtime reject_history_change() nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION reject_history_change() nexora_c35_runtime_owner
+FUNCTION c34_runtime scope_namespace(text, text) nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION scope_namespace(a text, p text) nexora_c35_runtime_owner
+FUNCTION c34_runtime snapshot(text, text) nexora_c35_runtime_owner
+ACL c34_runtime FUNCTION snapshot(a text, p text) nexora_c35_runtime_owner
+FUNCTION c34_tenant guard_binding() nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION guard_binding() nexora_c35_tenant_owner
+FUNCTION c34_tenant lock_scope(text, text) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION lock_scope(a text, p text) nexora_c35_tenant_owner
+TABLE c34_tenant sources nexora_c35_tenant_owner
+FUNCTION c34_tenant lock_sources(text) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION lock_sources(p text) nexora_c35_tenant_owner
+FUNCTION c34_tenant lp(text) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION lp(v text) nexora_c35_tenant_owner
+FUNCTION c34_tenant set_actor_enabled(text, bigint, boolean) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION set_actor_enabled(a text, expected bigint, value boolean) nexora_c35_tenant_owner
+FUNCTION c34_tenant set_policy(text, bigint, boolean, boolean, boolean, boolean, boolean) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION set_policy(a text, expected bigint, r boolean, c boolean, reject_allowed boolean, approval_required boolean, independent_required boolean) nexora_c35_tenant_owner
+FUNCTION c34_tenant set_project_enabled(text, text, bigint, boolean) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION set_project_enabled(org text, p text, expected bigint, value boolean) nexora_c35_tenant_owner
+FUNCTION c34_tenant set_source_state(text, text, text, boolean, boolean) nexora_c35_tenant_owner
+ACL c34_tenant FUNCTION set_source_state(p text, expected_config text, expected_assignment text, value boolean, evidence_failure boolean) nexora_c35_tenant_owner
+TABLE c34_runtime capacity nexora_c35_runtime_owner
+TABLE c34_runtime evidence nexora_c35_runtime_owner
+TABLE c34_runtime requests nexora_c35_runtime_owner
+TABLE c34_runtime runs nexora_c35_runtime_owner
+TABLE c34_tenant actors nexora_c35_tenant_owner
+TABLE c34_tenant policy nexora_c35_tenant_owner
+TABLE c34_tenant project_tenants nexora_c35_tenant_owner
+TABLE DATA c34_runtime capacity nexora_c35_runtime_owner
+TABLE DATA c34_runtime evidence nexora_c35_runtime_owner
+TABLE DATA c34_runtime requests nexora_c35_runtime_owner
+TABLE DATA c34_runtime runs nexora_c35_runtime_owner
+TABLE DATA c34_tenant actors nexora_c35_tenant_owner
+TABLE DATA c34_tenant policy nexora_c35_tenant_owner
+TABLE DATA c34_tenant project_tenants nexora_c35_tenant_owner
+TABLE DATA c34_tenant sources nexora_c35_tenant_owner
+CONSTRAINT c34_runtime capacity capacity_pkey nexora_c35_runtime_owner
+CONSTRAINT c34_runtime evidence evidence_namespace_token_evidence_id_key nexora_c35_runtime_owner
+CONSTRAINT c34_runtime evidence evidence_namespace_token_key nexora_c35_runtime_owner
+CONSTRAINT c34_runtime evidence evidence_pkey nexora_c35_runtime_owner
+CONSTRAINT c34_runtime requests requests_pkey nexora_c35_runtime_owner
+CONSTRAINT c34_runtime runs runs_namespace_token_key nexora_c35_runtime_owner
+CONSTRAINT c34_runtime runs runs_namespace_token_run_id_key nexora_c35_runtime_owner
+CONSTRAINT c34_runtime runs runs_pkey nexora_c35_runtime_owner
+CONSTRAINT c34_tenant actors actors_pkey nexora_c35_tenant_owner
+CONSTRAINT c34_tenant policy policy_pkey nexora_c35_tenant_owner
+CONSTRAINT c34_tenant project_tenants project_tenants_pkey nexora_c35_tenant_owner
+CONSTRAINT c34_tenant sources sources_pkey nexora_c35_tenant_owner
+TRIGGER c34_runtime evidence immutable_evidence nexora_c35_runtime_owner
+TRIGGER c34_runtime requests immutable_request nexora_c35_runtime_owner
+TRIGGER c34_runtime runs immutable_run nexora_c35_runtime_owner
+TRIGGER c34_tenant project_tenants immutable_binding nexora_c35_tenant_owner
+FK CONSTRAINT c34_runtime requests accepted_run_binding nexora_c35_runtime_owner
+FK CONSTRAINT c34_runtime evidence evidence_namespace_token_fkey nexora_c35_runtime_owner
+FK CONSTRAINT c34_runtime evidence evidence_namespace_token_run_id_fkey nexora_c35_runtime_owner
+FK CONSTRAINT c34_runtime requests final_evidence_binding nexora_c35_runtime_owner
+FK CONSTRAINT c34_runtime runs run_evidence_binding nexora_c35_runtime_owner
+FK CONSTRAINT c34_runtime runs runs_namespace_token_fkey nexora_c35_runtime_owner
+FK CONSTRAINT c34_tenant policy policy_actor_fkey nexora_c35_tenant_owner`
+
 func c35TOCAllowed(text string) error {
+	if len(text) > 4*1024*1024 {
+		return ErrFormat
+	}
+	expected := map[string]bool{}
+	for _, descriptor := range strings.Split(c35TOCDescriptors, "\n") {
+		expected[descriptor] = false
+	}
+	ids := map[uint64]bool{}
 	count := 0
-	functions := map[string]bool{"c34_tenant.guard_binding": true, "c34_tenant.lp": true, "c34_tenant.lock_scope": true, "c34_tenant.lock_sources": true, "c34_tenant.set_actor_enabled": true, "c34_tenant.set_project_enabled": true, "c34_tenant.set_policy": true, "c34_tenant.set_source_state": true, "c34_runtime.guard_request": true, "c34_runtime.reject_history_change": true, "c34_runtime.scope_namespace": true, "c34_runtime.issue": true, "c34_runtime.inspect": true, "c34_runtime.finish": true, "c34_runtime.snapshot": true}
-	tables := map[string]bool{"c34_tenant.project_tenants": true, "c34_tenant.actors": true, "c34_tenant.policy": true, "c34_tenant.sources": true, "c34_runtime.capacity": true, "c34_runtime.requests": true, "c34_runtime.runs": true, "c34_runtime.evidence": true}
-	seenFunctions := map[string]bool{}
-	seenTables := map[string]bool{}
 	for _, line := range strings.Split(text, "\n") {
 		line = strings.TrimSpace(line)
 		if line == "" || strings.HasPrefix(line, ";") {
@@ -100,50 +184,24 @@ func c35TOCAllowed(text string) error {
 		if len(fields) < 6 || !strings.HasSuffix(fields[0], ";") {
 			return ErrFormat
 		}
-		kind := fields[3]
-		if (kind == "ACL" || kind == "COMMENT") && len(fields) > 6 && fields[4] == "-" && fields[5] == "SCHEMA" {
-			if fields[6] != "c34_tenant" && fields[6] != "c34_runtime" {
-				return ErrFormat
-			}
-			continue
-		}
-		if kind == "ENCODING" || kind == "STDSTRINGS" || kind == "SEARCHPATH" {
-			continue
-		}
-		if kind == "SCHEMA" {
-			if fields[4] != "-" || fields[5] != "c34_tenant" && fields[5] != "c34_runtime" {
-				return ErrFormat
-			}
-			continue
-		}
-		if kind != "FUNCTION" && kind != "TABLE" && kind != "CONSTRAINT" && kind != "FK" && kind != "TRIGGER" && kind != "ACL" && kind != "DEFAULT" && kind != "COMMENT" {
+		id, e := strconv.ParseUint(strings.TrimSuffix(fields[0], ";"), 10, 32)
+		if e != nil || id == 0 || ids[id] {
 			return ErrFormat
 		}
-		schemaIndex := 4
-		if kind == "FK" || kind == "DEFAULT" || kind == "TABLE" && fields[4] == "DATA" {
-			schemaIndex = 5
+		ids[id] = true
+		for _, value := range fields[1:3] {
+			if _, e := strconv.ParseUint(value, 10, 32); e != nil {
+				return ErrFormat
+			}
 		}
-		if len(fields) <= schemaIndex+1 || fields[schemaIndex] != "c34_tenant" && fields[schemaIndex] != "c34_runtime" {
+		descriptor := strings.Join(fields[3:], " ")
+		seen, approved := expected[descriptor]
+		if !approved || seen {
 			return ErrFormat
 		}
-		schema := fields[schemaIndex]
-		name := fields[schemaIndex+1]
-		if kind == "FUNCTION" {
-			fn := schema + "." + strings.SplitN(name, "(", 2)[0]
-			if !functions[fn] || seenFunctions[fn] {
-				return ErrFormat
-			}
-			seenFunctions[fn] = true
-		}
-		if kind == "TABLE" && fields[4] != "DATA" {
-			key := schema + "." + name
-			if !tables[key] || seenTables[key] {
-				return ErrFormat
-			}
-			seenTables[key] = true
-		}
+		expected[descriptor] = true
 	}
-	if len(seenFunctions) != len(functions) || len(seenTables) != len(tables) {
+	if count != len(expected) {
 		return ErrFormat
 	}
 	return nil
@@ -205,10 +263,49 @@ func c35ObjectIdentity(t *testing.T, target c35Target) string {
 	return c35Admin(t, target, `SELECT n.nspname||'.'||p.proname||'|'||pg_get_userbyid(p.proowner)||'|'||encode(sha256(convert_to(p.prosrc,'UTF8')),'hex')||'|'||coalesce(p.proacl::text,'') FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname IN ('c34_tenant','c34_runtime') ORDER BY n.nspname,p.proname;`)
 }
 func TestC35ArchiveRejectsUnexpectedObjects(t *testing.T) {
-	for _, s := range []string{"1; 0 0 EXTENSION - unapproved postgres\n", "1; 0 0 TABLE public unsafe postgres\n", "1; 0 0 FUNCTION c34_runtime unexpected() postgres\n", strings.Repeat("1; 0 0 ENCODING - ENCODING -\n", 1001)} {
-		if c35TOCAllowed(s) == nil {
-			t.Fatal("unapproved archive accepted")
-		}
+	// Start from a COMPLETE valid TOC: rejection must be caused by the mutation,
+	// never by missing unrelated required objects.
+	lines := strings.Split(c35TOCDescriptors, "\n")
+	valid := "; synthetic numeric IDs; reviewed object descriptors\n"
+	for i, line := range lines {
+		valid += strconv.Itoa(i+1) + "; 0 100 " + line + "\n"
+	}
+	if e := c35TOCAllowed(valid); e != nil {
+		t.Fatal("complete approved TOC rejected", e)
+	}
+	cases := map[string]string{
+		"extension":           valid + "9000; 0 0 EXTENSION - unapproved postgres\n",
+		"unknown-trigger":     valid + "9000; 2620 123 TRIGGER c34_runtime requests unexpected_trigger nexora_c35_runtime_owner\n",
+		"unknown-data-target": valid + "9000; 0 123 TABLE DATA c34_runtime not_reviewed nexora_c35_runtime_owner\n",
+		"function-signature":  strings.Replace(valid, "guard_request() nexora_c35_runtime_owner", "guard_request(integer) nexora_c35_runtime_owner", 1),
+		"wrong-owner":         strings.Replace(valid, "SCHEMA - c34_runtime nexora_c35_runtime_owner", "SCHEMA - c34_runtime postgres", 1),
+		"wrong-trigger-table": strings.Replace(valid, "TRIGGER c34_runtime evidence immutable_evidence", "TRIGGER c34_runtime requests immutable_evidence", 1),
+		"wrong-fk-table":      strings.Replace(valid, "FK CONSTRAINT c34_runtime requests accepted_run_binding", "FK CONSTRAINT c34_runtime runs accepted_run_binding", 1),
+		"unknown-acl":         valid + "9000; 0 0 ACL c34_runtime TABLE not_reviewed nexora_c35_runtime_owner\n",
+		"unknown-default":     valid + "9000; 0 0 DEFAULT ACL c34_runtime postgres postgres\n",
+		"unknown-comment":     valid + "9000; 0 0 COMMENT c34_runtime TABLE requests nexora_c35_runtime_owner\n",
+		"missing-object":      strings.Replace(valid, "1; 0 100 "+lines[0]+"\n", "", 1),
+		"duplicate-object":    valid + "9000; 0 100 " + lines[0] + "\n",
+		"duplicate-id":        strings.Replace(valid, "2; 0 100 ", "1; 0 100 ", 1),
+		"invalid-id":          strings.Replace(valid, "1; 0 100 ", "bad; 0 100 ", 1),
+		"invalid-oid":         strings.Replace(valid, "1; 0 100 ", "1; x 100 ", 1),
+		"wrong-schema":        strings.Replace(valid, "SCHEMA - c34_runtime", "SCHEMA - public", 1),
+		"entry-limit":         valid + strings.Repeat("9000; 0 0 ENCODING - ENCODING -\n", 1001),
+	}
+	for name, changed := range cases {
+		t.Run(name, func(t *testing.T) {
+			if c35TOCAllowed(changed) == nil {
+				t.Fatal("unapproved TOC accepted")
+			}
+		})
+	}
+	// Ordering and fresh database OIDs are not part of the object contract.
+	reordered := ""
+	for i := len(lines) - 1; i >= 0; i-- {
+		reordered += strconv.Itoa(i+200) + "; 1255 99999 " + lines[i] + "\n"
+	}
+	if e := c35TOCAllowed(reordered); e != nil {
+		t.Fatal("new numeric IDs/order rejected", e)
 	}
 	var b bytes.Buffer
 	w := c35BoundedWriter{&b, 3}
