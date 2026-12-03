@@ -32,6 +32,11 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
+		"internal/platform/r0conformance": {"github.com/jackc/pgx/v5/pgconn": true},
+		"cmd/r0-conformance":              {module + "internal/platform/r0conformance": true},
+		"internal/platform/localregistry": {module + "internal/localidentity": true, "github.com/jackc/pgx/v5/pgconn": true},
+		"cmd/r0-identity-check":           {module + "internal/localidentity": true, module + "internal/platform/localidentity": true, module + "internal/platform/localregistry": true},
+		"cmd/r0-db-check":                 {module + "internal/platform/postgrescheck": true},
 		"cmd/nexora": {
 			module + "internal/platform/config":     true,
 			module + "internal/platform/httpserver": true,
@@ -40,6 +45,25 @@ func TestImplementedDependencyDirection(t *testing.T) {
 			module + "internal/runtime":  true,
 			module + "internal/workflow": true,
 		},
+		// C26 owner-approved developer probe; no dependency on operational owners.
+		"cmd/model-probe": {
+			module + "internal/modelprobe":      true,
+			module + "internal/platform/ollama": true,
+		},
+		"internal/modelprobe":      {},
+		"internal/platform/ollama": {module + "internal/modelprobe": true},
+		// C27 independent developer console; no operational owner dependency.
+		"cmd/model-console": {
+			module + "internal/modelprobe":            true,
+			module + "internal/platform/modelconsole": true,
+			module + "internal/platform/ollama":       true,
+		},
+		"internal/platform/modelconsole": {module + "internal/modelprobe": true},
+		// R0 D1 mechanism only: raw OS facts, no domain or provider dependencies.
+		"internal/platform/localpeer": {},
+		// R0 D2 owner-observation composition, still not admission/permission.
+		"internal/localidentity":          {},
+		"internal/platform/localidentity": {module + "internal/localidentity": true, module + "internal/platform/localpeer": true},
 		"internal/platform/postgrescheck": {
 			"github.com/jackc/pgx/v5/pgconn":   true,
 			"github.com/jackc/pgx/v5/pgproto3": true,
@@ -73,6 +97,62 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		"context": true,
 		"errors":  true,
 		"bytes":   true, "io": true, "strings": true, "testing": true,
+	}
+	// Narrow mechanisms for the new developer-only slice. These do not widen
+	// any existing Runtime, identity, HTTP skeleton or demo package permission.
+	probeStandard := map[string]map[string]bool{
+		"internal/platform/r0conformance": {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/binary": true, "encoding/hex": true, "encoding/pem": true, "errors": true, "io": true, "net": true, "os": true, "runtime": true, "path/filepath": true, "strconv": true, "strings": true, "sync": true, "sync/atomic": true, "syscall": true, "time": true, "unicode": true, "unicode/utf8": true},
+		"cmd/r0-conformance":              {"bytes": true, "context": true, "crypto/rand": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true, "time": true},
+
+		"internal/platform/localregistry": {"bytes": true, "context": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/hex": true, "encoding/pem": true, "errors": true, "net": true, "os": true, "strconv": true, "strings": true, "sync/atomic": true, "time": true},
+		"cmd/r0-identity-check":           {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "net": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true, "time": true},
+		"cmd/r0-db-check":                 {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true},
+		"internal/localidentity":          {"context": true, "errors": true, "strings": true, "unicode": true, "unicode/utf8": true},
+		"internal/platform/localidentity": {"context": true, "net": true},
+		"internal/platform/localpeer": {
+			"errors": true, "net": true, "runtime": true, "syscall": true, "unsafe": true,
+		},
+		"cmd/model-console": {
+			"context": true, "errors": true, "fmt": true, "io": true, "log/slog": true,
+			"net": true, "net/http": true, "os": true, "os/signal": true, "syscall": true, "time": true,
+		},
+		"internal/platform/modelconsole": {
+			"bytes": true, "context": true, "crypto/rand": true, "crypto/subtle": true, "embed": true,
+			"encoding/hex": true, "encoding/json": true, "errors": true, "fmt": true, "html": true,
+			"io": true, "log/slog": true, "mime": true, "net": true, "net/netip": true,
+			"net/http": true, "net/url": true, "strconv": true, "strings": true,
+			"sync/atomic": true, "time": true, "unicode/utf8": true,
+		},
+		"internal/modelprobe": {
+			"context": true, "errors": true, "strings": true, "unicode/utf8": true,
+		},
+		"internal/platform/ollama": {
+			"bytes": true, "context": true, "encoding/json": true, "errors": true,
+			"fmt": true, "io": true, "mime": true, "net": true, "net/http": true,
+			"time": true, "unicode/utf8": true,
+		},
+		"cmd/model-probe": {
+			"context": true, "encoding/json": true, "fmt": true, "io": true,
+			"os": true, "os/signal": true, "syscall": true,
+		},
+	}
+	probeTestStandard := map[string]map[string]bool{
+		"internal/platform/r0conformance": {"encoding/json": true, "os/exec": true, "testing": true},
+		"cmd/r0-conformance":              {"testing": true},
+
+		"internal/platform/localregistry": {"crypto/ecdsa": true, "crypto/elliptic": true, "crypto/rand": true, "encoding/json": true, "math/big": true, "testing": true},
+		"cmd/r0-identity-check":           {"testing": true, "strings": true},
+		"cmd/r0-db-check":                 {"bytes": true, "strings": true, "testing": true},
+		"internal/localidentity":          {"encoding/json": true, "sync/atomic": true, "testing": true},
+		"internal/platform/localidentity": {"errors": true, "io": true, "os": true, "path/filepath": true, "testing": true, "time": true},
+		"internal/platform/localpeer":     {"io": true, "os": true, "path/filepath": true, "sync": true, "testing": true, "time": true},
+		"cmd/model-console":               {"bytes": true, "strings": true, "testing": true},
+		"internal/platform/modelconsole":  {"net/http/httptest": true, "testing": true},
+		"internal/modelprobe":             {"testing": true},
+		"internal/platform/ollama": {
+			"net/http/httptest": true, "strings": true, "sync": true, "sync/atomic": true, "testing": true,
+		},
+		"cmd/model-probe": {"bytes": true, "errors": true, "strings": true, "testing": true},
 	}
 	err = filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
@@ -110,6 +190,11 @@ func TestImplementedDependencyDirection(t *testing.T) {
 			}
 			if contracts[owner] && !contractStandard[name] {
 				t.Errorf("%s: identity contract depends on an unauthorized mechanism %s", relative, name)
+			}
+			if permitted, probe := probeStandard[owner]; probe && standard[name] && !permitted[name] {
+				if !strings.HasSuffix(path, "_test.go") || !probeTestStandard[owner][name] {
+					t.Errorf("%s: developer probe depends on an unauthorized mechanism %s", relative, name)
+				}
 			}
 			if owner == "cmd/runtime-demo" && standard[name] {
 				permitted := demoStandard
