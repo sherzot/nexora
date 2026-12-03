@@ -32,6 +32,8 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
+		"internal/platform/r0conformance": {"github.com/jackc/pgx/v5/pgconn": true},
+		"cmd/r0-conformance":              {module + "internal/platform/r0conformance": true},
 		"internal/platform/localregistry": {module + "internal/localidentity": true, "github.com/jackc/pgx/v5/pgconn": true},
 		"cmd/r0-identity-check":           {module + "internal/localidentity": true, module + "internal/platform/localidentity": true, module + "internal/platform/localregistry": true},
 		"cmd/r0-db-check":                 {module + "internal/platform/postgrescheck": true},
@@ -99,6 +101,9 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	// Narrow mechanisms for the new developer-only slice. These do not widen
 	// any existing Runtime, identity, HTTP skeleton or demo package permission.
 	probeStandard := map[string]map[string]bool{
+		"internal/platform/r0conformance": {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/binary": true, "encoding/hex": true, "encoding/pem": true, "errors": true, "io": true, "net": true, "os": true, "runtime": true, "path/filepath": true, "strconv": true, "strings": true, "sync": true, "sync/atomic": true, "syscall": true, "time": true, "unicode": true, "unicode/utf8": true},
+		"cmd/r0-conformance":              {"bytes": true, "context": true, "crypto/rand": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true, "time": true},
+
 		"internal/platform/localregistry": {"bytes": true, "context": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/hex": true, "encoding/pem": true, "errors": true, "net": true, "os": true, "strconv": true, "strings": true, "sync/atomic": true, "time": true},
 		"cmd/r0-identity-check":           {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "net": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true, "time": true},
 		"cmd/r0-db-check":                 {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true},
@@ -132,6 +137,9 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		},
 	}
 	probeTestStandard := map[string]map[string]bool{
+		"internal/platform/r0conformance": {"encoding/json": true, "os/exec": true, "testing": true},
+		"cmd/r0-conformance":              {"testing": true},
+
 		"internal/platform/localregistry": {"crypto/ecdsa": true, "crypto/elliptic": true, "crypto/rand": true, "encoding/json": true, "math/big": true, "testing": true},
 		"cmd/r0-identity-check":           {"testing": true, "strings": true},
 		"cmd/r0-db-check":                 {"bytes": true, "strings": true, "testing": true},
