@@ -1,33 +1,90 @@
 # NEXORA
 
-NEXORA is an AI-native Virtual Engineering Organization: specialized AI agents coordinate real software engineering work through a visual Virtual Office under human governance.
+**AI-native Virtual Engineering Organization — governed engineering workflows, agent architecture, and a synthetic Virtual Office.**
 
-**Project state: Active Development — Phases 1–3 merged; Phase 4 Versioned Run Transition Preparation on its feature branch.** This foundation contains governance, Accepted ADR-001 (core language), Accepted ADR-002 (architecture style), Accepted ADR-003 (agent runtime), Accepted ADR-004 (durable orchestration), Accepted ADR-005 (event architecture), Accepted ADR-006 (memory architecture/Sophia), Accepted ADR-007 (MCP/tool architecture), Accepted ADR-008 (sandbox/execution), Accepted ADR-009 (security/isolation), Accepted ADR-010 (human approval), Accepted ADR-011 (observability/audit), and Accepted ADR-012 (deployment architecture); implementation is limited to the local HTTP skeleton, owner-specific identity/attribution contracts, persistence-free Run lifecycle domain semantics and pure versioned transition preparation.
+NEXORA explores how specialized AI agents and human operators could collaborate on software engineering work while preserving explicit ownership, security boundaries, evidence, and human decision authority.
 
-## Start here
+> **Development status (repository audit: 2026-12-05 JST):** This repository contains Go foundation components, local fixed-fixture demonstrations, a development-only Virtual Office frontend, local model review utilities, architecture decisions, and regression tests. These components **do not constitute an operational autonomous engineering platform or production deployment**.
 
-1. Read [Development Constitution](DEVELOPMENT_CONSTITUTION.md), the canonical development policy.
-2. Follow [agent instructions](AGENTS.md).
-3. Review [architecture context](docs/architecture/ARCHITECTURE.md) and [principles](docs/architecture/principles.md).
-4. Review the [ADR program](docs/adr/README.md), [Accepted ADR-001](docs/adr/ADR-001-core-programming-language.md), [Accepted ADR-002](docs/adr/ADR-002-architecture-style.md), [Accepted ADR-003](docs/adr/ADR-003-agent-runtime.md), [Accepted ADR-004](docs/adr/ADR-004-workflow-engine.md), [Accepted ADR-005](docs/adr/ADR-005-event-architecture.md), [Accepted ADR-006](docs/adr/ADR-006-memory-architecture.md), [Accepted ADR-007](docs/adr/ADR-007-mcp-tool-architecture.md), [Accepted ADR-008](docs/adr/ADR-008-sandbox-execution.md), [Accepted ADR-009](docs/adr/ADR-009-security-isolation.md), [Accepted ADR-010](docs/adr/ADR-010-human-approval.md), [Accepted ADR-011](docs/adr/ADR-011-observability-audit.md), and [Accepted ADR-012](docs/adr/ADR-012-deployment-architecture.md).
+[Explore the Virtual Office](web/virtual-office/README.md) · [Runtime demonstration](cmd/runtime-demo/README.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [ADRs](docs/adr/README.md) · [Development governance](DEVELOPMENT_CONSTITUTION.md)
 
-ADR-004 is Accepted with explicit human project-owner approval dated 2026-10-04. Acceptance does not authorize implementation. ADR-005 is Accepted with explicit human project-owner approval dated 2026-10-04. ADR-006 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-007 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-008 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-009 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-010 is Accepted with explicit human project-owner architecture approval dated 2026-10-05. Acceptance does not authorize implementation. ADR-011 is Accepted with explicit human project-owner architecture approval dated 2026-10-06. Acceptance does not authorize implementation. ADR-012 is Accepted with explicit human project-owner architecture approval dated 2026-10-06. The currently planned foundation architecture is complete. Its hybrid incremental topology is the accepted deployment direction. Acceptance does not authorize implementation. Separate explicit human project-owner authorization dated 2026-10-08 permits only Implementation Phase 1 — Repository Foundation & Executable Skeleton. Phases 1–3 are merged at `e2ce082814f001d6dd5a0727da04018591b02c54`. Separate explicit human project-owner authorization dated 2026-10-20 permits only Phase 4 Versioned Run Transition Preparation on `feat/versioned-run-transition-preparation`, its tests, documentation, verification and one feature commit/push; no PR, merge, Phase 5 or additional architecture decision is authorized.
+---
 
-## Run and verify the Phase 1 skeleton
+## 01 / What exists today
 
-Use **Go 1.27.1** or a later supported compatible release (standard library only). Version evidence, authorization, package boundaries and verification are recorded in [Phase 1](docs/implementation/phase-01-repository-foundation.md).
+| Area | Repository evidence | Capability boundary |
+| --- | --- | --- |
+| Go foundation | [`cmd/nexora`](cmd/nexora), [`internal`](internal) | Local HTTP skeleton, domain and identity contracts; not a deployed control plane |
+| Run lifecycle | [Runtime implementation records](docs/implementation/phase-03-agent-run-lifecycle.md), [versioned transitions](docs/implementation/phase-04-versioned-run-transition-preparation.md) | Pure local lifecycle and immutable transition preparation; not durable creation or dispatch |
+| Virtual Office | [`web/virtual-office`](web/virtual-office/README.md) | React/TypeScript with 2D and Three.js presentation; synthetic data, no operational agents |
+| Local runtime demo | [`cmd/runtime-demo`](cmd/runtime-demo/README.md) | Fixed-fixture scenario execution; no authoritative Run commit or workflow orchestration |
+| Local model console | [`cmd/model-console`](cmd/model-console/README.md) | Separate local review utility for explicitly submitted text; responses are unverified |
+| Architecture & governance | [Architecture context](docs/architecture/ARCHITECTURE.md), [ADR index](docs/adr/README.md) | Decisions and specifications; **acceptance does not imply implementation** |
+| Verification evidence | Go test sources; [Virtual Office test notes](web/virtual-office/README.md) | Existing source files and historical local verification reports; not a current GitHub CI pass |
+
+**Important:** The Virtual Office explicitly uses synthetic fixtures. Its task, agent, workflow, review, and approval labels are visual demonstrations, **not operational permissions, execution, or actual approval decisions**.
+
+## 02 / Architecture direction
+
+The following is a **conceptual relationship**, not a diagram of deployed services:
+
+```text
+Human operator
+     |
+     v
+Virtual Office (synthetic presentation)
+     |
+     v
+Proposed governed engineering workflows
+     |-- Identity, policy and human approval boundaries
+     |-- NEXORA-owned Run lifecycle and orchestration contracts
+     |-- Tool / MCP integration boundaries
+     |-- Sandbox and execution isolation
+     `-- Sophia knowledge and retrieval
+```
+
+The accepted foundation architecture separates **domain authority** from infrastructure and adapters. It specifies a modular Go control-plane direction, selective service separation where justified, and explicit security, human approval, and audit responsibilities.
+
+- [Architecture context and decision status](docs/architecture/ARCHITECTURE.md)
+- [Architecture principles](docs/architecture/principles.md)
+- [Accepted foundation ADRs and later bounded decisions](docs/adr/README.md)
+- [Development Constitution](DEVELOPMENT_CONSTITUTION.md)
+
+The ADR index is the authoritative source for each decision's status. No diagram or README text grants implementation, deployment, or merge authorization.
+
+## 03 / Explore locally
+
+### Go HTTP skeleton
+
+The root README historically documents a local HTTP skeleton and its liveness/readiness routes:
 
 ```sh
 go run ./cmd/nexora
 ```
 
-The default listener is `127.0.0.1:8080`. `NEXORA_LISTEN_ADDRESS` accepts a literal IP and numeric port; `NEXORA_SHUTDOWN_TIMEOUT` defaults to `10s` and accepts a positive Go duration. Invalid or explicitly empty settings fail startup. There is no `.env` parser. To override:
+Default bind: `127.0.0.1:8080`. `GET /health/live` and `GET /health/ready` are **skeleton checks**, not production health guarantees. See [Phase 1 documentation](docs/implementation/phase-01-repository-foundation.md) for environment constraints, safe startup options, and exact verification instructions.
+
+### Run lifecycle demonstration
 
 ```sh
-NEXORA_LISTEN_ADDRESS=127.0.0.1:8081 NEXORA_SHUTDOWN_TIMEOUT=5s go run ./cmd/nexora
+go run ./cmd/runtime-demo --scenario=all
 ```
 
-`GET /health/live` reports only HTTP liveness; `GET /health/ready` reports only readiness of this skeleton. HEAD is supported; other methods receive 405. No product endpoints exist. Ctrl-C stops the local server with bounded request draining. These endpoints and operational logs do not establish production readiness, security, authorization or durable audit.
+This uses fixed synthetic fixtures and does not create, authorize, persist, queue, or dispatch real Runs. Review the [runtime-demo guide](cmd/runtime-demo/README.md) before execution, especially its isolated toolchain instructions.
+
+### Synthetic Virtual Office
+
+See the [Virtual Office guide](web/virtual-office/README.md) for supported views, fixture boundaries, pinned dependencies, guarded build steps, browser-test records, and prerequisites.
+
+**Do not install dependencies, start a preview server, or claim a verified deployment merely from this README.** Follow the repository's separate owner-authorization and dependency-availability requirements.
+
+### Local model review console
+
+See [`cmd/model-console/README.md`](cmd/model-console/README.md). The console is a separate loopback-only developer utility. It is **not** an agent operating system, operational approval UI, or trusted assistant; its text answers remain unverified.
+
+## 04 / Engineering verification
+
+Source materials describe focused and historical local checks. For a duly authorized development environment, the Go foundation documentation lists commands such as:
 
 ```sh
 gofmt -l cmd internal
@@ -35,12 +92,22 @@ go vet ./...
 go test ./...
 go test -race ./...
 go build ./...
-go build -o /tmp/nexora-phase1 ./cmd/nexora
 git diff --check
 ```
 
-Use the explicitly built executable to test SIGTERM directly (`go run` introduces a tool wrapper). Keep build artifacts outside the repository.
+These commands are **reference instructions only**: they were **not executed as part of this documentation candidate**. The Virtual Office's Node/TypeScript/browser checks require its own approved environment and are documented separately. The audited repository does not have a verified `.github/workflows` CI pipeline; do not interpret test source files or historical evidence as current CI status.
 
-Phases 1–3 are merged. Phase 3 adds an immutable, provider-neutral Run lifecycle domain value; it does not implement a production Agent Runtime, LLM calls, Tool dispatch or code execution. See [the Phase 2 identity/attribution record](docs/implementation/phase-02-core-identity-contracts.md) and [the Phase 3 lifecycle, ownership and verification record](docs/implementation/phase-03-agent-run-lifecycle.md). Lifecycle, Waiting reason, stop intent, final outcome and Runtime effect projection remain separate; these values grant no authority. Complete launch attribution, durable waits/stops and owner integrations remain deferred.
+## 05 / Governance and boundaries
 
-No PostgreSQL/persistence, Temporal, Tool/MCP, Sandbox/Execution, Sophia, Security, Approval behavior, event infrastructure, durable audit, frontend, infrastructure or CI/CD is implemented. The Phase 1 executable is unchanged. Phase 4 adds Runtime-owned `RunRevision`, `RunSnapshot` and immutable prepared candidates through seven operation-specific methods. Prepared means only locally valid: no commit, authorization, dispatch or durable record. Competing candidates may both succeed; same-category effect projection still proposes the next revision. See [Phase 4](docs/implementation/phase-04-versioned-run-transition-preparation.md). Only the named feature branch may be committed/pushed after verification; PR creation, merge and Phase 5 remain unauthorized.
+NEXORA is governed by the [Development Constitution](DEVELOPMENT_CONSTITUTION.md) and [agent instructions](AGENTS.md). The [delivery-driven engineering policy](docs/governance/delivery-driven-engineering-policy.md) requires scope-specific owner approval for consequential work.
+
+- **Architecture decisions are not delivery authorization.** Accepted ADRs do not independently permit implementation or deployment.
+- **Local demonstration is not operational capability.** Synthetic Virtual Office states and prepared Runtime candidates grant no authority or real-world effects.
+- **Blocked/deferred concerns remain blocked/deferred.** Do not infer durable Run creation/admission/dispatch, production Tool/MCP calls, autonomous code execution, usable approval decisions, PostgreSQL integration, or production deployment from existing prototypes.
+- **Preserve evidence and review gates.** Do not claim fresh verification, delete files, force-push, merge, or deploy without the relevant authorization.
+
+For live ownership, unresolved obligations and the latest bounded approvals, consult the individual governance records and accepted ADRs rather than relying on the older historical phase summary.
+
+---
+
+**NEXORA — Build with purpose. Govern with evidence.**
