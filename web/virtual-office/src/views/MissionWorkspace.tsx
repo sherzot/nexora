@@ -62,6 +62,15 @@ export function MissionWorkspace({ dark = false, reducedMotion = false }: { dark
   const comparison = useMemo(() => reference && comparePlans(reference, draft, assumptions, catalog),
     [reference, draft, assumptions]);
 
+  const captureCount = Object.keys(scenarios.slots).length;
+  const journeyAction = decision.draft.status !== 'valid-for-hypothetical-preview'
+    ? { label: 'Review configuration', destination: 'mission-configure', description: 'Select tasks and resolve the configuration findings before starting a hypothetical preview.' }
+    : captureCount >= 2
+      ? { label: 'Compare captured scenarios', destination: 'mission-decision-title', description: 'Compare immutable captures. Editing the current draft does not replace captured evidence.' }
+      : preview
+        ? { label: 'Review and capture a scenario', destination: 'mission-preview-diagnostics', description: 'Inspect the hypothetical transitions, then capture Plan B for comparison.' }
+        : { label: 'Prepare hypothetical preview', destination: 'mission-preview-setup', description: 'Review proposed fixture assignments and start a preview of the current draft.' };
+
   function clearScenarioName(slot: ScenarioSlot) {
     setScenarioNames((previous) => {
       const next = { ...previous };
@@ -149,20 +158,34 @@ export function MissionWorkspace({ dark = false, reducedMotion = false }: { dark
       <p>Readiness reflects your assumptions. The draft is cleared when you leave or reload this view.</p>
     </div></section>
     <p><a href="#/office">Return to Office</a></p>
-    <nav aria-label="Mission sections" className="filter-bar">
+    <nav aria-label="Mission sections" className="filter-bar mission-journey">
       {([
         ['Configure', 'mission-configure'],
-        ['Readiness', 'mission-readiness'],
         ['Preview & Diagnostics', 'mission-preview-diagnostics'],
+        ['Readiness', 'mission-readiness'],
         ['Decision', 'mission-decision-title'],
-      ] as const).map(([label, id]) => <button key={id} type="button" className="text-button"
-        onClick={() => navigateMission(id)}>{label}</button>)}
+      ] as const).map(([label, id], index) => <button key={id} type="button" className="text-button"
+        onClick={() => navigateMission(id)}><span className="journey-number" aria-hidden="true">0{index + 1}</span>{label}<span aria-hidden="true">↗</span></button>)}
     </nav>
-    <p>Plan B is your editable draft. Plan A is its captured structural reference. Variant A and Variant B fill Scenario A and Scenario B in the same three-slot collection.</p>
-    <p>{draft.taskIds.length} draft tasks · {Object.keys(scenarios.slots).length} captured scenarios · {preview ? `Preview step ${preview.events.length}` : 'Preview not started'}</p>
-    <p>{preference
-      ? `Local preference: Scenario ${preference.preferred.ref.slot}, revision ${preference.preferred.ref.revision}.`
-      : 'No local preference recorded.'}</p>
+    <section className="mission-journey-summary" aria-labelledby="mission-journey-summary-title">
+      <div><h2 id="mission-journey-summary-title">Your planning workspace</h2>
+        <p>Plan B is editable. Plan A is a structural reference. Captured scenarios keep their own inputs.</p>
+        <dl className="mission-journey-facts">
+          <div><dt>Draft tasks</dt><dd>{draft.taskIds.length}</dd></div>
+          <div><dt>Configuration</dt><dd>{decision.draft.status === 'valid-for-hypothetical-preview' ? 'Valid for hypothetical preview' : `${decision.draft.issues.length} findings to review`}</dd></div>
+          <div><dt>Preview</dt><dd>{preview ? `${preview.events.length} logical transitions${preview.terminal ? ' · finished' : ''}` : 'Not started'}</dd></div>
+          <div><dt>Captured scenarios</dt><dd>{captureCount} / 3</dd></div>
+        </dl>
+        <p>{preference
+          ? `Local preference: Scenario ${preference.preferred.ref.slot}, revision ${preference.preferred.ref.revision}.`
+          : 'No local preference recorded.'}</p>
+      </div>
+      <div className="mission-next-action"><span className="eyebrow">NEXT IN THIS WORKSPACE</span>
+        <button type="button" className="primary-link" onClick={() => navigateMission(journeyAction.destination)}>{journeyAction.label} <span aria-hidden="true">→</span></button>
+        <p>{journeyAction.description}</p>
+        <span>Local planning only · no agent execution</span>
+      </div>
+    </section>
     {preference && <button type="button" className="text-button"
       onClick={() => navigateMission('mission-recorded-evidence')}>View recorded evidence</button>}
     <section className="content-section" aria-labelledby="mission-sample-title">
@@ -273,7 +296,7 @@ export function MissionWorkspace({ dark = false, reducedMotion = false }: { dark
           </section>)}
       </div>
     </section>}
-    <fieldset className="content-section"><legend>Proposed agent assignments</legend>
+    <fieldset id="mission-preview-setup" tabIndex={-1} className="content-section"><legend>Proposed agent assignments</legend>
       <p>Choose one eligible fixture agent per task that needs simulated work.</p>
       <div className="filter-bar">{selected.map(({ id, title: name, agentIds }) => <label key={id}>
         Proposed agent for {name}<select value={assignments[id] ?? ''} onChange={(event) => {

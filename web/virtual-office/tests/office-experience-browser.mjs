@@ -61,11 +61,15 @@ export default async function checkExperience(page, origin = 'http://127.0.0.1:4
   const overviewMatrix = await page.evaluate(() => window.__experienceView);
   assert(overviewMatrix.length === 16, 'Camera view matrix must reach GPU');
   const noah = await canvas.evaluate((element) => {
-    const r = element.getBoundingClientRect(), yaw = Math.PI / 5, pitch = 0.82;
-    const x = 2.4 * 3.7 - 12, y = 1.5, z = 2.4 * 1.5 - 8.4 + 1.5, t = Math.tan(21 * Math.PI / 180);
-    const depth = 38 - x * Math.cos(pitch) * Math.sin(yaw) - y * Math.sin(pitch) - z * Math.cos(pitch) * Math.cos(yaw);
-    return { x: r.x + (1 + (x * Math.cos(yaw) - z * Math.sin(yaw)) / (depth * t * r.width / r.height)) * r.width / 2,
-      y: r.y + (1 - (-x * Math.sin(pitch) * Math.sin(yaw) + y * Math.cos(pitch) - z * Math.sin(pitch) * Math.cos(yaw)) / (depth * t)) * r.height / 2 };
+    const r = element.getBoundingClientRect();
+    const x = 2.4 * 3.7 - 12, y = 1.5, z = 2.4 * 1.5 - 8.4 + 1.5;
+    // Project the fixture position with the actual GPU view, including responsive framing.
+    const m = window.__experienceView, t = Math.tan(21 * Math.PI / 180);
+    const cameraX = m[0] * x + m[4] * y + m[8] * z + m[12];
+    const cameraY = m[1] * x + m[5] * y + m[9] * z + m[13];
+    const depth = -(m[2] * x + m[6] * y + m[10] * z + m[14]);
+    return { x: r.x + (1 + cameraX / (depth * t * r.width / r.height)) * r.width / 2,
+      y: r.y + (1 - cameraY / (depth * t)) * r.height / 2 };
   });
   await page.mouse.move(noah.x, noah.y, { steps: 5 });
   await page.waitForFunction(() => document.querySelector('.office-scene-caption')?.textContent.includes('NoahReviewing'));

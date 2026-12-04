@@ -33,7 +33,7 @@ export function createOfficeRenderer(host: HTMLElement, agents: readonly DemoAge
     host.append(canvas);
     life.own(() => canvas.remove());
     const scene = new Scene();
-    scene.background = new Color(dark ? '#141c29' : '#edf1f5');
+    scene.background = new Color(dark ? '#111d2d' : '#e5edf1');
     const camera = new PerspectiveCamera(42, 1, 0.1, 150);
     const box = new BoxGeometry(1, 1, 1);
     const sphere = new SphereGeometry(1, 16, 12);
@@ -44,20 +44,23 @@ export function createOfficeRenderer(host: HTMLElement, agents: readonly DemoAge
       const value = new MeshStandardMaterial({ color, roughness: 0.8, metalness });
       life.own(() => value.dispose()); return value;
     };
-    const floorMat = material(dark ? '#243142' : '#d9d1c1');
-    const wallMat = material(dark ? '#445167' : '#f8f7f1');
-    const wood = material(dark ? '#776751' : '#c5a77d');
+    const floorMat = material(dark ? '#283848' : '#e6e1d8');
+    const wallMat = material(dark ? '#3b5065' : '#fcfaf5');
+    const wood = material(dark ? '#8a735a' : '#d8b88b');
     const frame = material(dark ? '#202939' : '#4e5a65');
     const screen = material(dark ? '#365a78' : '#334c60');
     screen.emissive.set('#19364a'); screen.emissiveIntensity = 0.35;
     const foliage = material('#547765');
     const pot = material('#b7a597');
     const head = material('#d9b99c');
+    const hair = material('#34313a');
+    const upholstery = material(dark ? '#35495b' : '#6b8395');
+    const glow = material('#e7f2fa'); glow.emissive.set('#c3e5ff'); glow.emissiveIntensity = 0.6;
     const glass = material(dark ? '#506f84' : '#95b5c1'); glass.transparent = true; glass.opacity = 0.3; glass.depthWrite = false;
     const trim = material(dark ? '#344659' : '#e9e4d9');
     const paper = material(dark ? '#b4b7ab' : '#f7f4e8');
     const statusMats = { Focused: material('#487bd0'), Available: material('#4b956e'), Reviewing: material('#b4863e'), Away: material('#818b9c') };
-    const zoneMats = ['#a4bed4', '#a4c4b5', '#d4bc8f', '#bcb0d0'].map((c) => {
+    const zoneMats = ['#bacbd7', '#b5cfc2', '#d9caad', '#c7bfd8'].map((c) => {
       const m = material(c); if (dark) m.color.multiplyScalar(0.42); return m;
     });
     const tones = { blue: material('#407bd0'), sage: material('#538b78'), amber: material('#c19341'), lavender: material('#9381bd') };
@@ -81,10 +84,25 @@ export function createOfficeRenderer(host: HTMLElement, agents: readonly DemoAge
       mesh(box, glass, x, 1.6, -8.81, 2.6, 1.35, 0.04).castShadow = false;
       mesh(box, trim, x, 1.6, -8.76, 0.045, 1.35, 0.04);
     }
+    // Architectural frame and luminous rear-wall strips remain entirely procedural.
+    for (const x of [-11.8, -0.5, 11.8]) {
+      mesh(box, frame, x, 1.55, -8.86, 0.2, 3.1, 0.2);
+      mesh(box, glow, x, 2.55, -8.7, 0.07, 0.8, 0.04).castShadow = false;
+    }
+    mesh(box, wood, 0, 2.85, -8.8, 24, 0.18, 0.35);
     for (const room of rooms) {
       const x = 2.4 * (room.x + room.width / 2) - 12;
       const z = 2.4 * (room.y + room.depth / 2) - 8.4;
       mesh(box, zoneMats[(room.order - 1) % 4], x, 0.025, z, room.width * 2.4, 0.05, room.depth * 2.4);
+      const accent = zoneMats[(room.order - 1) % 4];
+      mesh(box, frame, x, 0.06, z + room.depth * 1.2 - 0.12, room.width * 2.4 - 0.2, 0.025, 0.06);
+      // Open glass screens mark zone edges without enclosing the overview.
+      if (room.order === 2 || room.order === 4) {
+        const edgeX = x - room.width * 1.2 + 0.2;
+        mesh(box, frame, edgeX, 0.7, z - 1.4, 0.08, 1.4, 2.4);
+        mesh(box, glass, edgeX + 0.05, 1.05, z - 1.4, 0.04, 1.8, 2.3).castShadow = false;
+        mesh(box, accent, edgeX, 0.08, z - 1.4, 0.18, 0.12, 2.5);
+      }
       // A low utility wall gives each zone a distinct purpose without hiding agents.
       const edgeZ = 2.4 * room.y - 8.4 + 0.25;
       if (room.order === 1) {
@@ -118,7 +136,10 @@ export function createOfficeRenderer(host: HTMLElement, agents: readonly DemoAge
     for (const agent of agents) {
       const x = 2.4 * (agent.desk.x + 0.6) - 12;
       const z = 2.4 * (agent.desk.y + 0.4) - 8.4;
-      mesh(box, wood, x, 1, z, 2.65, 0.16, 1.65);
+      mesh(box, wood, x, 1, z, 2.85, 0.13, 1.75);
+      mesh(box, upholstery, x, 1.075, z + 0.1, 1.65, 0.012, 1.05);
+      mesh(box, frame, x + 0.85, 0.49, z - 0.15, 0.65, 0.95, 0.9);
+      for (const y of [0.35, 0.65]) mesh(box, trim, x + 0.85, y, z + 0.31, 0.48, 0.025, 0.025);
       mesh(box, frame, x, 1.095, z + 0.27, 0.8, 0.025, 0.3);
       mesh(box, paper, x + 0.95, 1.1, z + 0.2, 0.36, 0.035, 0.45);
       mesh(cylinder, pot, x - 0.95, 1.21, z + 0.3, 0.1, 0.24, 0.1);
@@ -129,10 +150,18 @@ export function createOfficeRenderer(host: HTMLElement, agents: readonly DemoAge
       const avatar = new Group(); avatar.position.set(x, 0, z + 1.5); scene.add(avatar);
       const body = mesh(cylinder, tones[agent.tone], 0, 0.8, 0, 0.35, 0.85, 0.35, avatar);
       const face = mesh(sphere, head, 0, 1.5, 0, 0.3, 0.33, 0.3, avatar);
+      mesh(sphere, hair, 0, 1.68, -0.04, 0.305, 0.19, 0.3, avatar);
+      for (const side of [-1, 1]) {
+        mesh(box, tones[agent.tone], side * 0.37, 0.9, 0, 0.16, 0.55, 0.2, avatar);
+        mesh(sphere, head, side * 0.37, 0.59, 0, 0.09, 0.12, 0.09, avatar);
+        mesh(box, frame, side * 0.16, 0.25, 0, 0.2, 0.45, 0.23, avatar);
+        mesh(box, hair, side * 0.16, 0.065, 0.08, 0.22, 0.12, 0.4, avatar);
+      }
       // Broad invisible-free selection surface consists of the actual avatar.
       for (const part of [body, face]) { part.userData.agentId = agent.id; pickables.push(part); }
-      mesh(box, frame, 0, 0.35, 0, 0.65, 0.15, 0.65, avatar);
-      mesh(box, frame, 0, 0.7, 0.28, 0.64, 0.6, 0.09, avatar);
+      mesh(cylinder, upholstery, x, 0.5, z + 1.18, 0.48, 0.14, 0.48);
+      mesh(box, upholstery, x, 0.88, z + 1.6, 0.85, 0.72, 0.14);
+      mesh(cylinder, frame, x, 0.22, z + 1.18, 0.08, 0.44, 0.08);
       const badge = mesh(sphere, statusMats[agent.status], 0.38, 1.9, 0, 0.12, 0.12, 0.12, avatar);
       badge.userData.agentId = agent.id; pickables.push(badge);
       agentPositions.set(agent.id, { x, z: z + 1.5 });
@@ -160,6 +189,8 @@ export function createOfficeRenderer(host: HTMLElement, agents: readonly DemoAge
       batch.castShadow = true; batch.receiveShadow = true; scene.add(batch);
       life.own(() => batch.dispose());
     }
+    const fill = new DirectionalLight(dark ? '#91b9ee' : '#d7edff', dark ? 1.1 : 1.2);
+    fill.position.set(-12, 9, -6); scene.add(fill);
     scene.add(new AmbientLight(dark ? '#b1c7e6' : '#ffffff', dark ? 1.4 : 1.8));
     const sun = new DirectionalLight('#fff0d6', dark ? 2.4 : 2.8);
     sun.position.set(4, 18, 8); sun.castShadow = true;
