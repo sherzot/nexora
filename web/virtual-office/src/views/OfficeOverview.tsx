@@ -1,3 +1,4 @@
+import { SimulationControls } from '../simulation/SimulationControls';
 import { InteractionInspector } from '../collaboration/InteractionInspector';
 import { useSimulation } from '../simulation/SimulationProvider';
 import { eventsForAgent, virtualTime } from '../simulation/selectors';
@@ -20,12 +21,13 @@ export function OfficeOverview({ dark = false, reducedMotion = false }: { dark?:
   const completed = snapshot.active ? [...demoTaskIds].filter((id) => snapshot.taskStates[id] === 'Done').length : 0;
   const latest = snapshot.events.slice(-5).reverse();
   return <>
-    <section className="page-heading"><div><p className="eyebrow">A PLACE FOR THE TEAM</p><h1 id="page-title" tabIndex={-1}>Virtual Office<span className="heading-dot">.</span></h1><p className="page-description">Start a synthetic scenario, watch the team move, and inspect the tasks behind each activity.</p></div><span className="quiet-label">Floor 01 <span aria-hidden="true">↗</span></span></section>
+    <section className="page-heading office-heading"><div><p className="eyebrow">WORKSPACE / FLOOR 01</p><h1 id="page-title" tabIndex={-1}>Virtual Office<span className="heading-dot">.</span></h1><p className="page-description">Start a synthetic scenario, watch the team move, and inspect the tasks behind each activity.</p></div><a className="primary-link office-mission-link" href="#/mission">Open Mission Planning <span aria-hidden="true">↗</span></a></section>
     <div className="office-summary"><span><strong>{agents.length}</strong> synthetic agents</span><span><strong>{rooms.length}</strong> rooms</span><span><span className="small-blue-dot" aria-hidden="true" />{view.snapshot.active ? 'Synthetic playback · no operations' : 'Fixed scene · no live activity'}</span></div>
-    <div className="office-layout">
+    <SimulationControls compact />
+    <div className="office-layout unified-office">
       <section className="office-canvas" aria-label="Office floor plan"><div className="scene-toolbar"><span className="scene-label">THE WORKSPACE</span><span>Explore · Select an agent</span></div><OfficeViewport selectedId={selectedId} onSelect={setSelectedId} dark={dark} reducedMotion={reducedMotion} /><div className="scene-legend">{view.snapshot.active ? ['idle', 'moving', 'working', 'collaborating', 'reviewing', 'completed'].map((activity) => <span key={activity}><i className="legend-dot" data-activity={activity} />{activity}</span>) : <><span><i className="legend-dot focused" />Focused</span><span><i className="legend-dot available" />Available</span><span><i className="legend-dot reviewing" />Reviewing</span><span><i className="legend-dot away" />Away</span></>}<span className="legend-note">Synthetic presentation only</span></div></section>
       <aside id="office-agent-inspector" tabIndex={-1} className="agent-inspector" aria-label="Selected synthetic agent">
-        <p className="eyebrow">IN FOCUS</p>
+        <p className="eyebrow">AGENT INSPECTOR</p>
         <span className="sr-only" role="status">{selected ? `${selected.name} selected` : 'Select an agent'}</span>
         {selected ? <><AgentAvatar agent={selected} large /><h2>{selected.name}</h2><p className="inspector-role">{selected.role}</p>{simulated ? <span className="simulation-tag">Synthetic · {simulated.activity}</span> : <StatusLabel status={selected.status} />}<dl className="detail-facts"><div><dt>Room</dt><dd>{findRoom(simulated?.zoneId ?? selected.roomId)?.name ?? 'Unknown demo room'}</dd></div><div><dt>Specialty</dt><dd>{selected.specialty}</dd></div><div><dt>Demo tasks</dt><dd>{tasksForAgent(selected.id).length} linked examples</dd></div></dl><a className="primary-link" href={agentHref(selected.id)}>View agent details <span aria-hidden="true">↗</span></a><p><a href="#/collaboration">Explore collaboration</a> · <a href="#/mission">Plan a mission</a></p><ul className="simulation-related" aria-label="Selected agent simulation activity">{related.map((event) => <li key={event.id}>{virtualTime(event.virtualMs)} · {event.activity}</li>)}</ul><p className="inspector-note">This is a synthetic profile. Selecting it does not assign work or initiate an operation.</p></> : <p className="empty-state">Select an agent from the scene or list.</p>}
         {simulated && <section className="office-current-task" aria-label="Selected agent current task">
@@ -37,6 +39,20 @@ export function OfficeOverview({ dark = false, reducedMotion = false }: { dark?:
         <InteractionInspector />
       </aside>
     </div>
+    <section className="office-activity" aria-labelledby="office-activity-title">
+      <div className="section-heading"><h2 id="office-activity-title">Team activity</h2><span>{snapshot.active ? 'Observed in this synthetic playback' : 'Start playback to observe activity'}</span></div>
+      <ul className="office-activity-list">{agents.map((agent) => {
+        const activity = snapshot.active ? snapshot.agents.find(({ id }) => id === agent.id)?.activity : undefined;
+        return <li key={agent.id}><button type="button" aria-label={`Inspect activity for ${agent.name}`}
+          aria-pressed={selectedId === agent.id} aria-controls="office-agent-inspector"
+          onClick={() => {
+            setSelectedId(agent.id);
+            const inspector = document.getElementById('office-agent-inspector');
+            inspector?.focus({ preventScroll: true });
+            inspector?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          }}><span className="activity-agent-name">{agent.name}</span><span className="activity-agent-state"><i className="legend-dot" data-activity={activity} aria-hidden="true" />{activity ?? 'Not observed'}</span></button></li>;
+      })}</ul>
+    </section>
     <section className="office-results" aria-labelledby="office-results-title">
       <div className="section-heading"><h2 id="office-results-title">Playback results</h2><a href="#/analytics">Open analytics &amp; reports →</a></div>
       <p>{!snapshot.active ? 'Start the demo to see observed activity here. No task results have been observed.'

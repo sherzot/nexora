@@ -13,12 +13,12 @@ const navigation = [
   { key: 'mission', href: '#/mission', label: 'Mission Planning', mark: '08' },
 ];
 
-export function AppShell({ active, theme, reducedMotion, children }: {
-  active: string; theme: 'light' | 'dark'; reducedMotion: boolean; children: ReactNode;
+export function AppShell({ active, theme, reducedMotion, onTheme, children }: {
+  active: string; theme: 'light' | 'dark'; reducedMotion: boolean; onTheme: (theme: 'light' | 'dark') => void; children: ReactNode;
 }) {
   const toggle = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  return <div className="app-shell" data-theme={theme} data-reduced-motion={reducedMotion ? 'true' : 'false'}>
+  return <div className={`app-shell workspace-view-${active}`} data-theme={theme} data-reduced-motion={reducedMotion ? 'true' : 'false'}>
     <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to workspace</a>
     <aside className="sidebar" onKeyDown={(event) => {
       if (event.key === 'Escape' && menuOpen) {
@@ -28,7 +28,7 @@ export function AppShell({ active, theme, reducedMotion, children }: {
     }}>
       <a className="brand" href="#/office" aria-label="NEXORA demo office" onClick={() => setMenuOpen(false)}>
         <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 23V5h6l10 14V5h6v18h-6L9 9v14Z" fill="currentColor" /></svg>
-        <span>NEXORA<span className="brand-caption">VIRTUAL OFFICE</span></span>
+        <span>NEXORA<span className="brand-caption">UNIFIED WORKSPACE</span></span>
       </a>
       <button ref={toggle} className="menu-toggle" aria-controls="workspace-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>Navigation <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
       <nav id="workspace-navigation" className={menuOpen ? 'navigation is-open' : 'navigation'} aria-label="Main navigation">
@@ -38,7 +38,7 @@ export function AppShell({ active, theme, reducedMotion, children }: {
       <div className="sidebar-footer"><span className="workspace-monogram">N</span><div><strong>Design workspace</strong><span>Local demonstration</span></div></div>
     </aside>
     <div className="workspace-shell">
-      <header className="topbar"><div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{navigation.find((item) => item.key === active)?.label ?? 'Page not found'}</strong></div><span className="workspace-tag">FIXTURE 01</span></header>
+      <header className="topbar"><div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{navigation.find((item) => item.key === active)?.label ?? 'Page not found'}</strong></div><div className="workspace-actions"><span className="workspace-tag">LOCAL · SYNTHETIC</span><button type="button" className="theme-toggle" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☾ Dark' : '☀ Light'}</button></div></header>
       <DemoNotice />
       <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="page-footer"><span>NEXORA · Local concept workspace</span><span>No backend connected</span></footer>

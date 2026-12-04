@@ -396,3 +396,154 @@ input[type="search"], select { min-height: 39px; padding: 9px 12px; border-radiu
   .local-model-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .local-model-address { flex-direction: column; }
 }
+
+/* Unified Workspace: shared shell, expansive scene and explicit mission journey. */
+.app-shell { grid-template-columns: 216px minmax(0, 1fr); }
+.sidebar { background: var(--surface); }
+.brand-caption { letter-spacing: 1.4px; font-size: 8px; }
+.navigation { margin-top: 36px; }
+.navigation a { min-height: 44px; border-radius: 8px; }
+.navigation a[aria-current="page"] { box-shadow: inset 3px 0 var(--accent); }
+.topbar { height: 64px; border-bottom: 1px solid var(--line); }
+.workspace-actions { display: flex; align-items: center; gap: 16px; }
+.theme-toggle { color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; min-height: 36px; cursor: pointer; }
+.workspace-tag { letter-spacing: .7px; }
+main { padding: 24px 28px 40px; }
+.page-heading { margin-bottom: 20px; }
+.page-heading h1 { letter-spacing: -1.2px; }
+.simulation-controls { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; gap: 12px; margin-bottom: 28px; }
+.simulation-controls .simulation-heading { min-width: 140px; }
+.simulation-controls .simulation-guidance { border-top: 1px solid var(--line); padding-top: 10px; }
+.simulation-progress { flex: 1 1 130px; }
+.unified-office { grid-template-columns: minmax(0, 1fr) 272px; border-radius: 12px; }
+.unified-office .office-webgl { height: clamp(460px, 43vw, 700px); }
+.unified-office .agent-inspector { padding: 24px; background: var(--surface); }
+.scene-toolbar { padding-block: 16px; }
+.office-summary { gap: 24px; padding-bottom: 16px; }
+.office-results { margin-top: 28px; }
+.office-result-metrics { background: var(--surface); border-block: 1px solid var(--line); }
+.agent-select { min-height: 82px; }
+.mission-journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); padding: 0; margin-block: 24px; }
+.mission-journey .text-button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 14px; border-radius: 0; border-right: 1px solid var(--line); text-align: left; min-height: 68px; text-decoration: none; }
+.mission-journey .text-button:last-child { border-right: 0; }
+.journey-number { color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.mission-journey button:hover { background: var(--accent-soft); }
+:where(button, a, select, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .app-shell { grid-template-columns: 190px minmax(0, 1fr); }
+  main { padding-inline: 20px; }
+  .unified-office { grid-template-columns: minmax(0, 1fr) 240px; }
+  .unified-office .agent-inspector { padding: 20px; }
+  .mission-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mission-journey .text-button { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 920px) {
+  .unified-office { grid-template-columns: minmax(0, 1fr); }
+  .unified-office .office-webgl { height: 480px; }
+}
+@media (max-width: 700px) {
+  .app-shell { display: block; }
+  main { padding: 20px 14px 32px; }
+  .topbar { padding-inline: 14px; gap: 8px; }
+  .workspace-actions { gap: 6px; }
+  .workspace-actions .workspace-tag { display: none; }
+  .breadcrumb { font-size: 11px; }
+  .simulation-controls { padding: 12px; }
+  .unified-office .office-webgl { height: 350px; }
+  .office-summary { flex-wrap: wrap; gap: 10px 20px; }
+  .mission-journey .text-button { padding: 14px 10px; font-size: 12px; }
+}
+
+.office-activity { margin: 0 0 22px; }
+.office-activity .section-heading { margin-bottom: 10px; align-items: baseline; gap: 12px; }
+.office-activity h2 { font-size: 14px; margin: 0; }
+.office-activity .section-heading > span { color: var(--text-muted); font-size: 11px; }
+.office-activity-list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; list-style: none; padding: 0; margin: 0; border-block: 1px solid var(--line); }
+.office-activity-list li { min-width: 0; }
+.office-activity-list button { display: grid; gap: 5px; width: 100%; min-height: 70px; padding: 12px 8px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+.office-activity-list button:hover, .office-activity-list button[aria-pressed="true"] { background: var(--accent-soft); }
+.office-activity-list button[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.activity-agent-name { font-size: 12px; font-weight: 600; }
+.activity-agent-state { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-muted); }
+.activity-agent-state .legend-dot { flex-shrink: 0; background: var(--text-muted); }
+.activity-agent-state .legend-dot[data-activity="moving"] { background: var(--accent); }
+.activity-agent-state .legend-dot[data-activity="working"], .activity-agent-state .legend-dot[data-activity="collaborating"], .activity-agent-state .legend-dot[data-activity="completed"] { background: #398371; }
+.simulation-details { flex-basis: 100%; color: var(--text-muted); font-size: 11px; }
+.simulation-details summary { cursor: pointer; width: fit-content; min-height: 24px; }
+.simulation-details p { padding-top: 8px; }
+@media(max-width: 1200px) { .office-activity-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media(max-width: 700px) {
+  .office-activity .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .office-activity-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .office-activity-list button { min-height: 60px; }
+}
+
+.mission-journey-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .45fr); gap: 28px; margin-block: 24px 32px; padding-block: 24px; border-block: 1px solid var(--line); }
+.mission-journey-summary h2 { font-size: 18px; margin: 0 0 8px; }
+.mission-journey-summary p { color: var(--text-muted); font-size: 12px; }
+.mission-journey-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-block: 20px; }
+.mission-journey-facts dt { color: var(--text-muted); font-size: 11px; }
+.mission-journey-facts dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+.mission-next-action { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; border-left: 1px solid var(--line); padding-left: 28px; }
+.mission-next-action .primary-link { border: 0; cursor: pointer; font: inherit; text-align: left; min-height: 44px; }
+.mission-next-action > span:last-child { color: var(--text-muted); font-size: 11px; }
+@media(max-width: 920px) {
+  .mission-journey-summary { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mission-next-action { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
+}
+
+/* Office-first composition: persistent dark navigation and one dominant stage. */
+.app-shell { grid-template-columns: 184px minmax(0, 1fr); }
+.sidebar { background: #142136; color: #dce7f6; border-right: 0; padding-inline: 14px; }
+.sidebar .brand { color: #f1f6ff; font-size: 18px; padding-inline: 4px; }
+.sidebar .brand-caption, .sidebar .nav-heading, .sidebar .nav-mark { color: #92a7c3; }
+.sidebar .navigation a { color: #becde0; font-size: 12px; padding-inline: 10px; }
+.sidebar .navigation a:hover { background: #20324d; color: #fff; }
+.sidebar .navigation a[aria-current="page"] { background: #29476d; color: #fff; box-shadow: inset 3px 0 #78afff; }
+.sidebar .sidebar-footer { border-color: #304159; }
+.sidebar .sidebar-footer strong { color: #e6effc; }
+.sidebar .sidebar-footer span { color: #a7bbd5; }
+.sidebar .workspace-monogram { background: #253a57; border-color: #3a506e; }
+.sidebar .menu-toggle { color: #e6effc; background: #20324d; border-color: #3a506e; }
+.topbar { background: var(--surface); }
+.workspace-view-office main { padding: 18px 22px 36px; }
+.office-heading { align-items: center; margin-bottom: 12px; gap: 16px; }
+.office-heading h1 { font-size: 30px; margin-block: 2px 4px; }
+.office-heading .eyebrow { font-size: 9px; margin-bottom: 3px; }
+.office-heading .page-description { font-size: 12px; margin-block: 0; }
+.office-mission-link { white-space: nowrap; font-size: 12px; }
+.workspace-view-office .office-summary { margin-block: 0; padding-block: 8px 12px; font-size: 11px; }
+.simulation-controls.is-compact { padding: 10px 12px; gap: 10px; margin-bottom: 16px; border-radius: 8px; }
+.is-compact .simulation-heading { min-width: 120px; }
+.is-compact .simulation-heading strong { font-size: 11px; }
+.is-compact .simulation-heading span { font-size: 9px; }
+.is-compact select { min-height: 34px; max-width: 205px; font-size: 11px; }
+.is-compact .simulation-actions button { min-height: 34px; padding-inline: 10px; font-size: 11px; }
+.is-compact .simulation-details { font-size: 10px; }
+.is-compact .simulation-details summary { min-height: 18px; }
+.unified-office { grid-template-columns: minmax(0, 1fr) 260px; border-radius: 12px; box-shadow: 0 8px 30px #101e3210; }
+.unified-office .scene-toolbar { display: none; }
+.unified-office .office-view-controls { padding-block: 10px; background: var(--surface); }
+.unified-office .office-webgl { height: clamp(480px, calc(100vh - 480px), 780px); }
+.unified-office .agent-inspector { border-top: 3px solid var(--accent); padding-top: 22px; }
+.unified-office .agent-inspector > .avatar { width: 56px; height: 56px; font-size: 19px; border-radius: 16px; }
+.unified-office .agent-inspector h2 { font-size: 24px; }
+.office-activity { margin-block: 24px; }
+.office-activity-list { background: var(--surface); }
+@media(min-width: 1600px) { .unified-office { grid-template-columns: minmax(0, 1fr) 290px; } }
+@media(max-width: 1100px) {
+  .app-shell { grid-template-columns: 168px minmax(0, 1fr); }
+  .unified-office { grid-template-columns: minmax(0, 1fr) 230px; }
+  .office-heading { align-items: flex-start; }
+  .office-mission-link { white-space: normal; }
+}
+@media(max-width: 920px) { .unified-office { grid-template-columns: minmax(0, 1fr); }.unified-office .office-webgl { height: 480px; } }
+@media(max-width: 700px) {
+  .app-shell { display: block; }
+  .workspace-view-office main { padding: 16px 12px 28px; }
+  .office-heading { flex-wrap: wrap; gap: 10px; }
+  .office-heading h1 { font-size: 28px; }
+  .office-mission-link { min-height: 40px; }
+  .is-compact .simulation-actions button, .is-compact select { min-height: 44px; }
+  .unified-office .office-webgl { height: 350px; }
+}
