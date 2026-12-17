@@ -78,6 +78,10 @@ func response(r admission.Result, e error) Response {
 	}
 	return out
 }
+
+// FailureCode preserves unknown-versus-denied semantics across both CLIs while
+// keeping private SQL, configuration and transport diagnostics off the wire.
+func FailureCode(e error) string { return response(admission.Result{}, e).Code }
 func peerAccount(c *net.UnixConn, s Settings) (r0security.Account, error) {
 	p, e := localpeer.Read(c)
 	if e != nil || p.UID != s.UID || p.GID != s.GID {

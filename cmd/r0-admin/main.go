@@ -41,7 +41,7 @@ func run(ctx context.Context, args []string, out io.Writer) int {
 	if len(args) == 4 && args[0] == "open" {
 		ref, e := r0pilot.OpenAdmin(ctx, s, args[2])
 		if e != nil {
-			emit("DENIED", "")
+			emit(r0pilot.FailureCode(e), "")
 			return 1
 		}
 		emit("OPENED", ref)
