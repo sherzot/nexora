@@ -39,6 +39,7 @@ Only the owner may authorize acceptance or retirement of accepted decisions. Pre
 
 | Record | Status | Scope |
 | --- | --- | --- |
+| [ADR-013 — Trusted Run creation and immutable launch attribution](ADR-013-run-launch-attribution-creation-preconditions.md) | Accepted; owner decision 2026-10-21 | Architecture/specification only; O1–O5 remain OPEN and block affected operational implementation |
 | [ADR-014 — Local Run admission pilot](ADR-014-local-run-admission-pilot.md) | Accepted direction, feasibility gated; owner decision 2026-11-27 | Non-dispatching R0 direction only; no O1–O5 closure, provisioning, schema or execution approval |
 
 ## Roadmap and dependencies
