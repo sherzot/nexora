@@ -32,6 +32,17 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
+		"cmd/r0-pilot":              {module + "internal/platform/r0pilot": true},
+		"cmd/r0-admin":              {module + "internal/platform/r0pilot": true},
+		"internal/platform/r0pilot": {"github.com/jackc/pgx/v5/pgconn": true, module + "internal/admission": true, module + "internal/platform/localpeer": true, module + "internal/r0security": true, module + "internal/r0scope": true, module + "internal/r0definition": true, module + "internal/r0assignment": true, module + "internal/runtime": true},
+
+		// ADR-016/C38: distinct pure source owners and application composition.
+		"internal/r0security":   {},
+		"internal/r0scope":      {},
+		"internal/r0definition": {},
+		"internal/r0assignment": {},
+		"internal/admission":    {module + "internal/runtime": true, module + "internal/r0security": true, module + "internal/r0scope": true, module + "internal/r0definition": true, module + "internal/r0assignment": true},
+
 		"internal/platform/r0conformance": {"github.com/jackc/pgx/v5/pgconn": true},
 		"cmd/r0-conformance":              {module + "internal/platform/r0conformance": true},
 		"internal/platform/localregistry": {module + "internal/localidentity": true, "github.com/jackc/pgx/v5/pgconn": true},
@@ -101,6 +112,16 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	// Narrow mechanisms for the new developer-only slice. These do not widen
 	// any existing Runtime, identity, HTTP skeleton or demo package permission.
 	probeStandard := map[string]map[string]bool{
+		"cmd/r0-admin":              {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true},
+		"cmd/r0-pilot":              {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
+		"internal/platform/r0pilot": {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/binary": true, "encoding/hex": true, "encoding/json": true, "encoding/pem": true, "errors": true, "io": true, "net": true, "os": true, "path/filepath": true, "runtime": true, "strconv": true, "strings": true, "sync": true, "sync/atomic": true, "syscall": true, "time": true, "unicode/utf8": true},
+
+		"internal/r0security":   {"errors": true, "strings": true},
+		"internal/r0scope":      {"errors": true, "strings": true},
+		"internal/r0definition": {"errors": true, "strings": true},
+		"internal/r0assignment": {"errors": true, "strings": true},
+		"internal/admission":    {"context": true, "errors": true},
+
 		"internal/platform/r0conformance": {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/binary": true, "encoding/hex": true, "encoding/pem": true, "errors": true, "io": true, "net": true, "os": true, "runtime": true, "path/filepath": true, "strconv": true, "strings": true, "sync": true, "sync/atomic": true, "syscall": true, "time": true, "unicode": true, "unicode/utf8": true},
 		"cmd/r0-conformance":              {"bytes": true, "context": true, "crypto/rand": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "os": true, "os/signal": true, "path/filepath": true, "runtime": true, "syscall": true, "time": true},
 
@@ -137,6 +158,16 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		},
 	}
 	probeTestStandard := map[string]map[string]bool{
+		"cmd/r0-pilot":              {"testing": true, "bytes": true, "strings": true},
+		"cmd/r0-admin":              {"testing": true, "bytes": true, "strings": true},
+		"internal/platform/r0pilot": {"testing": true, "crypto/ecdsa": true, "crypto/elliptic": true, "math/big": true, "os/exec": true},
+
+		"internal/r0security":   {"testing": true},
+		"internal/r0scope":      {"testing": true},
+		"internal/r0definition": {"testing": true},
+		"internal/r0assignment": {"testing": true},
+		"internal/admission":    {"testing": true},
+
 		"internal/platform/r0conformance": {"encoding/json": true, "os/exec": true, "testing": true},
 		"cmd/r0-conformance":              {"testing": true},
 

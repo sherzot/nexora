@@ -1,0 +1,32 @@
+services:
+  postgres-r0-pilot:
+    image: postgres@sha256:1d6abd16ad973dafeeb84abca29efe4eb195656139832eb2b968452a092c9d71
+    pull_policy: never
+    platform: linux/arm64
+    user: "999:999"
+    entrypoint: ["/usr/lib/postgresql/17/bin/postgres"]
+    command: ["-D", "/var/lib/postgresql/data"]
+    environment:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 1
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 128
+    shm_size: 64m
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+    ports: ["127.0.0.1::5432"]
+    volumes: ["r0_pilot_data:/var/lib/postgresql/data"]
+    networks: [r0_pilot_host]
+    restart: "no"
+    stop_grace_period: 10s
+volumes:
+  r0_pilot_data:
+    external: true
+    name: nexora_r0_pilot_data
+networks:
+  r0_pilot_host:
+    name: nexora_r0_pilot_host
