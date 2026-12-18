@@ -179,9 +179,10 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		"internal/r1definition":      {"testing": true},
 		"internal/inference":         {"testing": true},
 		"internal/platform/r1ollama": {"net/http/httptest": true, "os": true, "path/filepath": true, "sync/atomic": true, "testing": true},
-		"internal/platform/r1pilot":  {"testing": true, "crypto/ecdsa": true, "crypto/x509/pkix": true, "crypto/elliptic": true, "math/big": true, "os/exec": true},
-		"cmd/r1-pilot":               {"bytes": true, "testing": true},
-		"cmd/r1-admin":               {"bytes": true, "testing": true},
+		// Loopback HTTP is confined to the injected crash-window test receiver.
+		"internal/platform/r1pilot": {"net/http": true, "net/http/httptest": true, "testing": true, "crypto/ecdsa": true, "crypto/x509/pkix": true, "crypto/elliptic": true, "math/big": true, "os/exec": true},
+		"cmd/r1-pilot":              {"bytes": true, "testing": true},
+		"cmd/r1-admin":              {"bytes": true, "testing": true},
 
 		"cmd/r0-pilot":              {"testing": true, "bytes": true, "strings": true},
 		"cmd/r0-admin":              {"testing": true, "bytes": true, "strings": true},

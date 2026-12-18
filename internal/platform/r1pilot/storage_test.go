@@ -2,6 +2,7 @@ package r1pilot
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/sherzot/nexora/internal/inference"
@@ -82,5 +83,84 @@ func TestWitnessRejectsMaterialAndTerminalCorruption(t *testing.T) {
 	b.TextDigest = "other digest"
 	if sameWitness(a, b) {
 		t.Fatal("result alteration")
+	}
+}
+
+func TestPendingPrepareRetainsAcknowledgedFloor(t *testing.T) {
+	prior := dbRecord{Token: "token", Child: "child", Parent: "parent", Material: "canonical", Revision: 3, State: "Running", Effect: "may_have_run", Claim: "claim"}
+	body, _ := json.Marshal(prior)
+	entry := journalEntry{Kind: "prepare", Token: "token", Operation: "finish", Data: string(body)}
+	if pendingContinuity(entry, prior, true) != nil {
+		t.Fatal("unchanged prior rejected")
+	}
+	ahead := prior
+	ahead.Revision = 4
+	ahead.State = "Finished"
+	ahead.Outcome = "Indeterminate"
+	if pendingContinuity(entry, ahead, true) != nil {
+		t.Fatal("ahead DB must remain investigable")
+	}
+	rollback := prior
+	rollback.Revision = 2
+	if !errors.Is(pendingContinuity(entry, rollback, true), inference.ErrContinuity) {
+		t.Fatal("rollback accepted under pending prepare")
+	}
+	corrupt := prior
+	corrupt.Stop = true
+	if pendingContinuity(entry, corrupt, true) == nil {
+		t.Fatal("same revision mutation accepted")
+	}
+	ahead.Material = "different"
+	if pendingContinuity(entry, ahead, true) == nil {
+		t.Fatal("ahead identity substitution accepted")
+	}
+	if pendingContinuity(entry, dbRecord{}, false) == nil {
+		t.Fatal("acknowledged request disappeared")
+	}
+	entry.Data = "malformed"
+	if pendingContinuity(entry, prior, true) == nil {
+		t.Fatal("invalid retained prior accepted")
+	}
+}
+func TestPendingIssueAllowsAbsentUnacknowledgedRequestOnly(t *testing.T) {
+	prior := dbRecord{Token: "token", Child: "child", Parent: "parent", Material: "canonical"}
+	body, _ := json.Marshal(prior)
+	e := journalEntry{Kind: "prepare", Token: "token", Operation: "issue", Data: string(body)}
+	if pendingContinuity(e, dbRecord{}, false) != nil {
+		t.Fatal("pre-issue absence must freeze Unknown, not claim rollback")
+	}
+	created := prior
+	created.Revision = 1
+	created.State = "Created"
+	created.Effect = "not_sent"
+	if pendingContinuity(e, created, true) != nil {
+		t.Fatal("committed issue should be investigable")
+	}
+	e.Operation = "claim"
+	if pendingContinuity(e, dbRecord{}, false) == nil {
+		t.Fatal("non-issue cannot lack acknowledged prior")
+	}
+}
+
+func TestInvalidObservedUsageRemainsUnknown(t *testing.T) {
+	negative, zero, positive := int64(-1), int64(0), int64(5)
+	for _, pair := range [][2]*int64{{&negative, &positive}, {&positive, &negative}, {nil, &negative}} {
+		a, b := validUsage(pair[0], pair[1])
+		if a != nil || b != nil {
+			t.Fatal("invalid usage became valid")
+		}
+	}
+	a, b := validUsage(&zero, &positive)
+	if a == nil || *a != 0 || b == nil || *b != 5 {
+		t.Fatal("valid observed zero discarded")
+	}
+}
+func TestRequiredFinishFailureFreezesEvenKnownSQLAbort(t *testing.T) {
+	p := &Pilot{}
+	for _, e := range []error{inference.ErrUnavailable, inference.ErrDenied, inference.ErrCapacity, inference.ErrContinuity, inference.ErrUnknown} {
+		p.frozen = false
+		if !errors.Is(p.finishRecordingFailure(e), inference.ErrUnknown) || !p.frozen {
+			t.Fatal("required final evidence failure did not freeze", e)
+		}
 	}
 }

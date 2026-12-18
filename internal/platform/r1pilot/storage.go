@@ -229,6 +229,9 @@ func (p *Pilot) checkContinuity(ctx context.Context, a Account) error {
 			continue
 		}
 		if e.Kind == "prepare" {
+			if err := pendingContinuity(e, r, ok); err != nil {
+				return err
+			}
 			p.frozen = true
 			continue
 		}
@@ -517,6 +520,13 @@ func (b *boundPort) Execute(ctx context.Context, i inference.Intent, token strin
 		outcome = "Cancelled"
 		text = ""
 	}
+	// Invalid observed counts are not valid usage. Preserve the failed protocol
+	// outcome and represent untrusted usage as unknown, never zero or success.
+	if ((result.InputTokens != nil && *result.InputTokens < 0) || (result.OutputTokens != nil && *result.OutputTokens < 0)) && outcome == "Succeeded" {
+		outcome = "Failed"
+		text = ""
+	}
+	result.InputTokens, result.OutputTokens = validUsage(result.InputTokens, result.OutputTokens)
 	count := func(v *int64) []byte {
 		if v == nil {
 			return nil
@@ -526,7 +536,7 @@ func (b *boundPort) Execute(ctx context.Context, i inference.Intent, token strin
 	finishArgs := append(accountArgs(b.account), bytesArg(token), bytesArg(claimed.Claim), []byte(outcome), []byte(effect), []byte(text), count(result.InputTokens), count(result.OutputTokens), bytesArg(p.j.store))
 	r, err := p.mutate(finishCtx, "finish", token, `SELECT r1_runtime.finish($1::bigint,$2::bigint,$3,$4::bytea,$5::bytea,$6,$7,$8,$9::bigint,$10::bigint,$11::bytea)::text`, finishArgs)
 	if err != nil {
-		return inference.Result{}, err
+		return inference.Result{}, p.finishRecordingFailure(err)
 	}
 	// READ is checked again before output; execute/finish duty never discloses.
 	visible, err := b.record(finishCtx, token)
@@ -547,4 +557,42 @@ func sameWitness(a, b dbRecord) bool {
 		return *x == *y
 	}
 	return a.Token == b.Token && a.Child == b.Child && a.Parent == b.Parent && a.Material == b.Material && a.Material != "" && a.State == b.State && a.Revision == b.Revision && a.Claim == b.Claim && a.Outcome == b.Outcome && a.Effect == b.Effect && a.TextDigest == b.TextDigest && a.Deadline.Equal(b.Deadline) && a.Stop == b.Stop && sameCount(a.Input, b.Input) && sameCount(a.Output, b.Output)
+}
+
+// A pending write permits an ahead database, never loss of an acknowledged
+// predecessor. Issue previews have revision zero because no request existed yet.
+func pendingContinuity(e journalEntry, current dbRecord, exists bool) error {
+	var prior dbRecord
+	if json.Unmarshal([]byte(e.Data), &prior) != nil || prior.Material == "" || prior.Token != e.Token || prior.Revision < 0 {
+		return inference.ErrContinuity
+	}
+	if prior.Revision == 0 && e.Operation != "issue" {
+		return inference.ErrContinuity
+	}
+	if !exists {
+		if prior.Revision == 0 {
+			return nil
+		}
+		return inference.ErrContinuity
+	}
+	if current.Token != prior.Token || current.Child != prior.Child || current.Parent != prior.Parent || current.Material != prior.Material || current.Revision < prior.Revision {
+		return inference.ErrContinuity
+	}
+	if current.Revision == prior.Revision && !sameWitness(prior, current) {
+		return inference.ErrContinuity
+	}
+	return nil
+}
+
+// A claimed effect without its mandatory final record cannot be represented as
+// a safe ordinary failure. Freeze the writer even when SQL definitively aborted.
+func (p *Pilot) finishRecordingFailure(_ error) error {
+	p.frozen = true
+	return inference.ErrUnknown
+}
+func validUsage(input, output *int64) (*int64, *int64) {
+	if (input != nil && *input < 0) || (output != nil && *output < 0) {
+		return nil, nil
+	}
+	return input, output
 }

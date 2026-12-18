@@ -68,7 +68,17 @@ def verify_tls(port, old, root):
     preflight = root/'private'/('tls-preflight-'+secrets.token_hex(6)+'.json')
     write(preflight,settings)
     reply=json.loads(run([str(root/'bin/r1-admin'),'verify-tls',str(preflight),'en']))
-    expected=ssl.PEM_cert_to_DER_cert((Path.home()/'Documents/nexora-c38-20261217/private/certs/server.pem').read_text())
+    review_path=root/'tls-renewal-review.json'
+    cert_path=Path.home()/'Documents/nexora-c38-20261217/private/certs/server.pem'
+    if review_path.exists():
+        review=json.loads(review_path.read_text())
+        if review.get('status')!='APPLIED_REVIEWED' or review.get('keys_unchanged') is not True:
+            raise RuntimeError('TLS renewal needs reviewed applied disposition')
+        cert_path=root/review['new_server_certificate']
+        ca_der=ssl.PEM_cert_to_DER_cert(old['ca_pem'])
+        if hashlib.sha256(ca_der).hexdigest()!=review['new_ca_sha256']:
+            raise RuntimeError('renewed CA settings mismatch')
+    expected=ssl.PEM_cert_to_DER_cert(cert_path.read_text())
     expected_hash=hashlib.sha256(expected).hexdigest()
     if reply.get('code')!='TLS_VERIFIED' or reply.get('certificate_sha256')!=expected_hash:
         raise RuntimeError('retained exact server identity mismatch')
@@ -104,7 +114,14 @@ def current(root):
             raise RuntimeError('schema changed after review; exact successful test amendment required')
     settings = json.loads((root / 'private/actual.json').read_text())
     port = checked_container()
-    if port != settings['port'] or verify_tls(port, settings, root) != manifest['server_sha256']:
+    expected_server=manifest['server_sha256']
+    review_path=root/'tls-renewal-review.json'
+    if review_path.exists():
+        renewal=json.loads(review_path.read_text())
+        if renewal.get('prior_server_sha256')!=manifest['server_sha256']:
+            raise RuntimeError('TLS renewal prior manifest mismatch')
+        expected_server=renewal['new_server_sha256']
+    if port != settings['port'] or verify_tls(port, settings, root) != expected_server:
         raise RuntimeError('connection identity changed; explicit reviewed settings amendment required')
 
 

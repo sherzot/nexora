@@ -98,3 +98,30 @@ HBA before/after and every prior manifest. Do not rerun exhausted R0 one-shot
 harnesses or reset old tables. Stop listeners outside inspection and retain all
 resources. No completeness claim is made by this guide until actual results are
 recorded in the R1 checkpoint and evidence packet.
+
+## Explicit public-certificate renewal
+
+If the retained certificates expire, verification continues to fail closed. The
+reviewed renewal plan reuses the existing CA and server private keys without
+changing their bytes. It creates only new public CA/server certificates in a
+new owner-only private evidence directory, retains the original C38 files and
+proves equal old/new certificate public-key fingerprints. This is public
+certificate validity renewal, not secret-key rotation. Changed public certificate
+identity is explicitly recorded; it is not silently treated as the old leaf.
+
+The reviewable `tls-renewal-plan.json` contains old/new certificate hashes,
+validity dates, equal CA/server SPKI proofs and hashes of every retained source
+file. It is PREPARED_NOT_APPLIED. The proposed application copies only the new
+public server certificate to its unique new filename in the existing PG volume,
+sets `ssl_cert_file` to that exact file and reloads configuration. The existing
+server key file remains untouched. No container or data volume is recreated.
+
+After reviewing and applying the exact plan, preserve snapshots of all affected
+R1 settings files, then amend only public CA bytes/hash and the observed port.
+Do not change passwords, socket/state roots, store IDs or journals. Record the
+applied disposition in `tls-renewal-review.json` with `status=APPLIED_REVIEWED`,
+`keys_unchanged=true`, exact prior manifest server hash, new CA/server hashes
+and the relative new server certificate path. The Go verifier checks the new CA,
+IP, TLS1.3 chain and exact retained renewed leaf before further stages. C38
+settings/evidence remain unchanged. An unreviewed plan or mismatching hash
+continues to block admission.

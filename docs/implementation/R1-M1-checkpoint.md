@@ -1,3 +1,21 @@
+# R1-M1 continuation checkpoint — qualification blocked
+
+Latest batch implemented and verified on `codex/r1-m1-protocol`, based on published `daae512aa383e051e6b3c8b494773f58806fd9fd`; PR [#56](https://github.com/sherzot/nexora/pull/56) remains draft. R0 PR #55 is merged. Earlier checkpoint paragraphs below are historical.
+
+Completed: exact signed native Ollama v0.40.24 and pinned `qwen2.5-coder:1.5b` manifest prepared, cloud disabled, one local provider process. Seven exact isolated DB fixtures use only the existing PostgreSQL container; no new container/image/volume/network. Authentic test parents were minted through unchanged R0 Issue/Create. Original actual/test R0 row and function hashes match. Original C38 evidence and accepted network-ID uncertainty remain intact. Same-key public TLS renewal retained original certificate/key/settings files; no secret rotation.
+
+Actual race-enabled SQL tests passed: current-source denials, cancel before/during claim, 10 claims with 11th denied, transaction-local 101st-issue counter injection (rolled back, not 100 real issues), metadata constraints, claim COMMIT acknowledgement loss, real subprocess SIGKILL before/after loopback POST, no redispatch after restart, fixed 60-second timeout with unknown effect gate retained, and older DB clone rejected against current custody. Review found negative provider usage could strand completion; fixed nullable unknown usage and freezing/Unknown on mandatory final-write failure, with actual SQL regression PASS. Pending-prepare witnesses now reject loss/rollback of their acknowledged predecessor.
+
+Final focused race, architecture, vet, full Go, module verification, both binary builds and scoped govulncheck passed on source identity `e045a7d8ae8e8144720e1ca636a8a9a7c9c22c78d008f1b45e46ed924df9398d`. The initial architecture denial for test receiver HTTP imports is retained; the narrow test-only import allowance fixed it. Independent agent reviews found no remaining verified blocker in reviewed storage/SQL/dispatch paths; these are AI reviews, not a GitHub human approval or CI result. GitHub has no reported checks.
+
+Five real qualification fixture calls were executed exactly once: marker/copy/extract/count PASS; **label FAIL**, expected `TEXT`, received `hello`. Overall **FAIL (4/5)**. No retry, prompt substitution or candidate change. Actual R1 schema/activation, operational demonstration and merge were not performed. A10 and A12 remain blocked; A03 retains the limitation that operational concurrent real-model Execute has not been demonstrated. No claim of whole-batch completion.
+
+Evidence is retained externally in `nexora-r1-m1-20261218`: `qualification/qualification.json`, `final-check-results.json`, per-case logs/results and `completion-handoff.json`. Some intentionally failed fault fixtures remain frozen; never reset/unfreeze/delete them.
+
+Exact next bounded proposal, **not authorized by this checkpoint**: R1-M1-Q2 would preserve this FAIL and the model digest, replace only the ambiguous label prompt with `Classify the input as TEXT. Reply with exactly TEXT and no other characters. Input: hello`, keeping expected `TEXT`; update exact matching definition/qualification/SQL/bootstrap constants and protocol documents, review the finite diff, run targeted checks, then all five revised suitability fixtures once under a new exclusive evidence path. This changes an explicitly accepted fixture contract, so it requires the owner's concrete protocol approval under Constitution §§3/9. No new dependency or Docker resource is proposed. Only if all required gates pass may the one operational demonstration and reviewed merge follow under retained authorization. Do not weaken the expected result or relabel the retained failure.
+
+---
+
 # R1-M1 implementation checkpoint — 2026-12-18
 
 Status: **IN PROGRESS; REAL MODEL QUALIFICATION AND ACTIVATION BLOCKED**.
