@@ -10,6 +10,8 @@ Follow the [Delivery-Driven Engineering Policy](docs/governance/delivery-driven-
 
 ## Current authorized scope
 
+The owner explicitly approved R1-M1-Q2: exact checkpoint label-prompt correction, preservation of the earlier FAIL, five revised qualification cases once, and conditional real demonstration/reviewed PR #56 merge. See the Q2 amendment in the R1-M1 contract; other boundaries and publication protections remain.
+
 On 2026-12-18 the owner explicitly authorized committing/pushing the ready work and merging via PR if review finds no blocking issue. Publish completed C38/R0 separately on `codex/c38-r0-operational` targeting `main`; publish the still-incomplete R1 work on `codex/r1-m1-protocol` as a draft stacked on C38 (or main after C38 merges). R1 qualification/acceptance gates remain open; this publication is not operational activation. Respect genuine review, required checks/protections, no auto-merge, no direct main push, and no branch/file deletion. Historical publication restrictions below retain their original scope.
 
 On 2026-12-18 the owner explicitly ACCEPTED ADR-017 and the exact R1-M1 protocol including dispatch and R1 custody boundaries, authorized allowlisted implementation and tests, and one real demonstration conditional on qualification. The current acceptance supersedes the preparation-only gate below only for this exact batch. See the acceptance record in ADR-017 and R1-M1 contract; general gates and operational exclusions outside this scope remain.

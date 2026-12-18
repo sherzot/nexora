@@ -11,3 +11,13 @@ func TestUnregisteredAndChangedContentDenied(t *testing.T) {
 		t.Fatal("fixture binding")
 	}
 }
+
+func TestQ2RejectsSupersededLabelPrompt(t *testing.T) {
+	if ValidPrompt("label", "Return only TEXT for this input: hello") {
+		t.Fatal("superseded qualification input admitted")
+	}
+	prompt, expected, ok := Fixture("label")
+	if !ok || expected != "TEXT" || !ValidPrompt("label", prompt) || ValidPrompt("label", prompt+"\n") {
+		t.Fatal("exact Q2 binding lost")
+	}
+}

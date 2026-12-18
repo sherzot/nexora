@@ -108,7 +108,7 @@ func TestLiveR1Qualification(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer f.Close()
-	cases := [][3]string{{"marker", "Reply with exactly: NEXORA_R1_READY", "NEXORA_R1_READY"}, {"copy", "Copy exactly this word, with no other text: orchard", "orchard"}, {"extract", "From red, blue, green, return only the second word.", "blue"}, {"label", "Return only TEXT for this input: hello", "TEXT"}, {"count", "Return only the number of items in this list: apple, pear, plum", "3"}}
+	cases := [][3]string{{"marker", "Reply with exactly: NEXORA_R1_READY", "NEXORA_R1_READY"}, {"copy", "Copy exactly this word, with no other text: orchard", "orchard"}, {"extract", "From red, blue, green, return only the second word.", "blue"}, {"label", "Classify the input as TEXT. Reply with exactly TEXT and no other characters. Input: hello", "TEXT"}, {"count", "Return only the number of items in this list: apple, pear, plum", "3"}}
 	rows := []map[string]any{}
 	pass := true
 	for _, tc := range cases {

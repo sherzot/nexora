@@ -1,3 +1,11 @@
+# Completed Q2 verification
+
+Q2 qualification passed five revised fixtures exactly once; Q1 FAIL is retained unchanged. The one actual marker demonstration completed with one child/one provider POST under concurrent same-token Execute. Four locales, conflict and READ revocation checks passed. Actual R1 now retains one completed result; execute is disabled and historical read allowed. Listener/provider/container stopped with all resources retained. See [the current checkpoint](../../docs/implementation/R1-M1-checkpoint.md) and external Q2 handoff for exact evidence and publication outcome. Do not replay provisioning or the consumed demonstration. Earlier status sections below are historical.
+
+# R1-M1-Q2 continuation
+
+The owner approved the exact corrected label prompt in the execution contract. Preserve Q1 `qualification/qualification.json` FAIL; Q2 writes all five revised results once under `qualification-q2/qualification.json`. The model/digest and expected outputs remain unchanged. Previously consumed/frozen test fixtures are not updated or reset. A03 SQL/HTTP prerequisites use retained hash references; the actual-model journey remains PARTIAL until the conditional demonstration closes it. Earlier status sections below are historical.
+
 # Current execution status — 2026-12-18
 
 Implementation and offline/injected-provider DB verification are in progress. Actual R1 activation and real model demonstration have NOT RUN. The fixed local Ollama prerequisite is absent, and remaining claim/crash/capacity/cancellation fault criteria are open. See [the checkpoint](../../docs/implementation/R1-M1-checkpoint.md). Completed test fixtures and failed evidence are preserved; never reset/replay them. No new Docker image/container/volume/network/database was created. Only test R1 schemas were applied; actual R0 data is unchanged.
@@ -62,7 +70,7 @@ inject a counted local model receiver. Mark these results as injected tests,
 never actual model qualification.
 
 `provision-actual` and `activate-actual` both require the real qualification report
-at `qualification/qualification.json` to state PASS. They do not accept the
+at `qualification-q2/qualification.json` to state PASS. They do not accept the
 synthetic test report. Actual source activation is an explicit owner provisioning
 action; it does not fabricate a runtime Approval or open a runtime session. A
 fresh peer-authenticated R1 admin decision must still open the returned generation.

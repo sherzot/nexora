@@ -1,3 +1,21 @@
+# R1-M1-Q2 delivery checkpoint — acceptance complete
+
+Owner explicitly approved the exact checkpoint label-prompt amendment and Q2 execution. This verified release candidate is on `codex/r1-m1-protocol` for [PR #56](https://github.com/sherzot/nexora/pull/56), based on `5949e4c5aeea14ba6594672690217010bc17b1a8`. This checkpoint precedes publication/conditional merge; exact resulting head/main SHAs and observed PR state belong to GitHub and the external publication record. Earlier checkpoints below are preserved history.
+
+Only the approved label prompt changed to `Classify the input as TEXT. Reply with exactly TEXT and no other characters. Input: hello`; expected `TEXT`, model/digest and dispatch/custody limits stayed fixed. The superseded prompt and trailing-newline inputs are rejected. Q1 `qualification/qualification.json` remains FAIL (4/5), unchanged. Q2 `qualification-q2/qualification.json` is **PASS (5/5)**: each revised fixture ran exactly once, without retries. Qualified source identity: `ea41a73610148ced585694951ec79d17a7438c3363a75550ab5d007081a115cf`.
+
+**A01–A14 PASS within the accepted bounded synthetic scope.** A03's preactivation SQL/HTTP evidence is separately hash-verified, while its actual-model component stayed PARTIAL until the completed demonstration. The actual CLI→kernel-peer Unix socket→TLS/SCRAM→SQL→pinned Ollama marker journey finished `Finished/Succeeded/response_observed`, output `NEXORA_R1_READY`. Two concurrent same-token Execute calls observed Running/Finished on one child and exactly one real provider POST. UZ/EN/JA/RU historical reads showed the same identity/output; changed material returned CONFLICT; current READ revoke returned DENIED without text, then authorized historical READ was restored. Child `run_8d6b3fd2b8ca9eec0df0f2005adedd46` is distinct from parent `run_14c151d52fbc75f8d232685c7ca5903e`.
+
+Actual schema qualification compared all 37 source function bodies (zero mismatch), PUBLIC EXECUTE zero, and Q2 qualification hash matched the immutable configuration. Both historical R0 databases retain exact old row/function hashes. No new Docker container/image/volume/network was created; only the existing PostgreSQL container was used. Actual R1 retains one request/claim and no active dispatch; final policy execute=false/read=true. Listener stopped cleanly, provider/container stopped, files/sockets/resources retained. Intentionally frozen test fixtures remain untouched. Original C38 packet and accepted network-ID evidence limitation are unchanged.
+
+Verification: targeted race/architecture, vet, both builds, 14 positive/negative bootstrap gate checks and final full Go suite PASS. Prior unchanged module/vulnerability verification is reused; no dependency/import/SQL/storage change in Q2. Independent AI code and final evidence reviews found no verified blocker. These are not GitHub human approval or hosted CI; absence of GitHub checks is not CI PASS. Bounded provider artifact qualification retains its raw scanner findings and trusted-local-host limits.
+
+Evidence: `nexora-r1-m1-20261218/qualification-q2/{qualification.json,check-results.json,bootstrap-validation.json,full-go-result.json,demonstration/results.json,demonstration/source-acl-review.json,preservation-result.json,stop-result.json}` plus root acceptance/handoff/index. Two corrected external preflight errors are retained: initial A03 references selected a failed first harness log instead of its successful continuation (corrected before dispatch), and an observer query used the wrong qualification-column name (failed before listener initialization/dispatch). No qualification retry or source change concealed either error.
+
+Exact next action: publish this verified finite diff, update PR #56 with final scope/evidence, confirm review/protection/head requirements, then use the owner's authorized normal merge if no blocker. No auto-merge, direct main push, branch/file deletion or deployment. No further feature batch is implicitly authorized by this completion.
+
+---
+
 # R1-M1 continuation checkpoint — qualification blocked
 
 Latest batch implemented and verified on `codex/r1-m1-protocol`, based on published `daae512aa383e051e6b3c8b494773f58806fd9fd`; PR [#56](https://github.com/sherzot/nexora/pull/56) remains draft. R0 PR #55 is merged. Earlier checkpoint paragraphs below are historical.

@@ -10,7 +10,7 @@ func Fixture(id string) (string, string, bool) {
 	case "extract":
 		return "From red, blue, green, return only the second word.", "blue", true
 	case "label":
-		return "Return only TEXT for this input: hello", "TEXT", true
+		return "Classify the input as TEXT. Reply with exactly TEXT and no other characters. Input: hello", "TEXT", true
 	case "count":
 		return "Return only the number of items in this list: apple, pear, plum", "3", true
 	}

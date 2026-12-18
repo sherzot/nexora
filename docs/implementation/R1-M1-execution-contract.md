@@ -71,7 +71,7 @@ M1 is deliberately limited to five literal synthetic fixtures; operator supplies
 | marker | Reply with exactly: NEXORA_R1_READY | NEXORA_R1_READY |
 | copy | Copy exactly this word, with no other text: orchard | orchard |
 | extract | From red, blue, green, return only the second word. | blue |
-| label | Return only TEXT for this input: hello | TEXT |
+| label | Classify the input as TEXT. Reply with exactly TEXT and no other characters. Input: hello | TEXT |
 | count | Return only the number of items in this list: apple, pear, plum | 3 |
 
 Qualification sends each fixed fixture once, no prompt tweaking/retries; all 5 must pass exact expected trimmed output, usage/finish/size/identity checks. Report all failures; no live activation if any fails. This proves only these fixtures, not general reasoning, code quality, Japanese/Uzbek proficiency or semantic reliability. Qualification invocations are separately counted as 5 explicit developer diagnostics, not operational child Runs; do not conflate with the 10 operational claim budget. First operational demonstration uses marker only, under real R1 authority and its own claim.
@@ -126,3 +126,9 @@ A renewed 24-hour **public** CA/server certificate pair may reuse the exact exis
 The exact approved model manifest remains unchanged. A pinned signed official native Ollama artifact and separately verified immutable model blobs may be prepared outside Git under the owner's explicit setup direction, with a retained per-advisory path assessment, disabled cloud, fixed loopback and separate model cache. No model substitution, systemwide service, extra Docker resource, or CVE-free claim is implied. Qualification waits until final source identity and boundary evidence are frozen.
 
 The independent review found a required-terminal-write failure for invalid negative provider usage. The retained resource permission also covers one exact additional isolated regression database, `nexora_r1_m1_protocol_20261218`, with two authentic R0 parents: invalid-usage completion and mandatory finish-recording failure. It uses the same container, roles, strict TLS/HBA and target-only overlays; no old fixture reset or new Docker resource. This concrete amendment precedes creation.
+
+## R1-M1-Q2 owner-approved exact fixture amendment
+
+The owner explicitly approved the checkpoint's label-prompt correction and Q2 execution: preserve Q1 FAIL, execute all five revised fixtures once, then one conditional real demonstration and reviewed PR #56 merge. Only the label prompt changes; expected `TEXT`, model/digest and all dispatch/custody limits remain fixed. Q1 `qualification/qualification.json` stays immutable; Q2 uses exclusive `qualification-q2/qualification.json`. Existing frozen DB fixture definitions are retained rather than updated. Actual SQL seed derives its new label bytes from the approved bootstrap fixture table; no SQL DDL change is required.
+
+A03 retains PARTIAL until the real-model concurrent same-token demonstration. Its preactivation gate requires hash-referenced retained evidence for SQL arbitration, changed-material conflict, adapter single POST and claim/crash no redispatch. This avoids making the post-activation demonstration its own provisioning prerequisite; it does not relabel incomplete A03 PASS. A12 remains the post-activation gate. All other prerequisite acceptance gates remain required.
