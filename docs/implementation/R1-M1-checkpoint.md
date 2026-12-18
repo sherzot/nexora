@@ -1,11 +1,11 @@
 # R1-M1 implementation checkpoint — 2026-12-18
 
 Status: **IN PROGRESS; REAL MODEL QUALIFICATION AND ACTIVATION BLOCKED**.
-Branch `codex/r1-m1-protocol`, baseline `b73ec6e1d3c27337fca0b770353ebfceffa62e50`. No commit, push, PR or merge. Existing owner-approved R1-M1 action permission remains valid; exact ADR-017/protocol/dispatch/custody acceptance is recorded. No repeated category approval is needed.
+Branch `codex/r1-m1-protocol`, implementation baseline `b73ec6e1d3c27337fca0b770353ebfceffa62e50`. Implementation commit `48f881c95bf5fe7944e92dd8b14849225c526f68` was pushed and is retained in [draft PR #56](https://github.com/sherzot/nexora/pull/56). Completed parent R0 was merged through [PR #55](https://github.com/sherzot/nexora/pull/55) as `56faaf955bc25c595a1442048623237c333e4209`; R1 remains unmerged and not activated. Existing owner-approved R1-M1 action permission remains valid; exact ADR-017/protocol/dispatch/custody acceptance is recorded. No repeated category approval is needed.
 
-## Publication preparation — 2026-12-18
+## Publication result — 2026-12-18
 
-Owner authorized commit/push and conditional reviewed merge. Completed C38/R0 is published separately; this R1 checkpoint/source is prepared for a feature commit and draft PR on `codex/r1-m1-protocol`. Its base is C38 until the parent is merged, then main. Prior no-publication statements record the pre-publication checkpoint, not a missing current permission. Exact resulting SHAs/PR URLs are in Git/GitHub and the separate publication evidence; no self-referential commit SHA is invented here. R1 qualification and acceptance remain open.
+Owner authorized commit/push and conditional reviewed merge. C38/R0 passed independent focused review with no verified merge-blocking findings and was merged through PR #55. The R1 implementation was committed/pushed as draft PR #56 and retargeted to main. GitHub has no configured branch protection/rulesets or CI checks; absence of checks is not CI PASS. No self-approval, auto-merge, direct main push or branch deletion was used. Prior no-publication statements record the pre-publication checkpoint, not a missing current permission. Exact resulting SHAs/PR URLs are in Git/GitHub and the separate publication evidence; no self-referential commit SHA is invented here. R1 qualification and acceptance remain open.
 
 ## Completed implementation
 
