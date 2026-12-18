@@ -1,0 +1,72 @@
+# R1-M1 implementation checkpoint — 2026-12-18
+
+Status: **IN PROGRESS; REAL MODEL QUALIFICATION AND ACTIVATION BLOCKED**.
+Branch `codex/r1-m1-protocol`, baseline `b73ec6e1d3c27337fca0b770353ebfceffa62e50`. No commit, push, PR or merge. Existing owner-approved R1-M1 action permission remains valid; exact ADR-017/protocol/dispatch/custody acceptance is recorded. No repeated category approval is needed.
+
+## Publication preparation — 2026-12-18
+
+Owner authorized commit/push and conditional reviewed merge. Completed C38/R0 is published separately; this R1 checkpoint/source is prepared for a feature commit and draft PR on `codex/r1-m1-protocol`. Its base is C38 until the parent is merged, then main. Prior no-publication statements record the pre-publication checkpoint, not a missing current permission. Exact resulting SHAs/PR URLs are in Git/GitHub and the separate publication evidence; no self-referential commit SHA is invented here. R1 qualification and acceptance remain open.
+
+## Completed implementation
+
+Finite allowlist only: separate R1 security/definition values, child Runtime lifecycle, inference application, fixed local Ollama adapter, private TLS/SCRAM/strict codec/socket/custody/admin/DB coordinator, both four-locale CLIs, additive SQL and staged bootstrap. Canonical bytes are fsynced before mutation and compared byte-for-byte; terminal witness includes disposition/usage/output digest. A one-shot claim is never automatically retried. Current execute revocation is polled independently of historical READ and preserves stop/effect uncertainty. Actual activation requires exact model report/source identity and all prerequisite boundary criteria; a lone PASS string or synthetic test report is rejected.
+
+## Actual verification and retained failures
+
+- PASS: focused and -race owner/Runtime/application/adapter/CLI/architecture tests, `go vet ./...`, `go build ./...`, `go test -count=1 ./...`, `go mod verify`.
+- PASS: inspected R1 `govulncheck -json` graph, exit0 and zero finding objects; not a universal vulnerability guarantee.
+- PASS: explicit real PostgreSQL continuation with injected model — disabled grant/startup denial, restricted table denial, same-token arbitration, changed-material conflict, lost read-COMMIT acknowledgement Unknown, late cancel preserving success.
+- PASS: additional real SQL -race test — READ revoke denial, mandatory evidence rollback, observed policy lock wait, revoke-before-claim denial, revoke-after-claim stopping the local injected wait, persisted revocation cause, unknown effect retaining the closed global gate.
+- PASS: actual kernel-peer Unix CLI → TLS/SCRAM → test DB lookup in UZ/EN/JA/RU, same child identity. This reads an injected-model result, not real-model inference.
+- PASS: 37 actual test schema function bodies match source; no PUBLIC EXECUTE. Existing R0 row hashes and old function bodies unchanged in actual and test DBs.
+- PASS: offline bootstrap report validation, 8 shape/identity/usage/failure cases; no real model qualification implied.
+- Retained FAILs: system Python TLS1.3 unsupported; alternate Python strict certificate compatibility failure; initial R0 projection uint32-vs-uint16 parsing mistake; deferred integrity invoker permission error at COMMIT; initial test-only missing import. Go certificate verification resolved compatibility without weakening trust or rotating certificates. SQL fixes were reviewed additive test-only amendments, with prior bodies and logs retained. Fixtures were continued explicitly, not reset; no failure was relabelled PASS.
+
+## Current resources and evidence
+
+Only existing `nexora-postgres-r0-pilot-1` used. New image/container/volume/network/database count=0. Three R1 schemas exist only in `nexora_r0_pilot_test`; six new restricted/NOLOGIN roles and exact test HBA/CONNECT grants are retained. Actual R0 DB has no R1 schema or child Run. Actual historical R0 remains one request, one Run, one mandatory evidence. R1 test DB retains two children: Finished/Succeeded/response_observed and Finished/Cancelled/may_have_run with stop cause revocation; global test dispatch gate remains frozen. Do not clear it from an elapsed timeout or client cancellation.
+
+External packet: owner-only `Documents/nexora-r1-m1-20261218`. Public evidence excludes its `private` settings/password/HBA/journal trees. Key records: `verification-commands.json`, `security-scan-result.json`, `source-acl-preservation-verification.json`, `cli-test-read-four-locales.json`, `bootstrap-validation.json`, `acceptance-results.json`, model prerequisite status, source manifest/archive and handoff/index. C38 finalized packet remains separate and unchanged.
+
+## Remaining criteria and exact next action
+
+A04 claim-COMMIT loss/process crash, the remaining A06 cancel/deadline races, A07 DB/custody fault matrix, and A08 capacity thresholds are NOT closed. Existing two test-parent associations are consumed and must not be reset/reused. Prepare NEW authentic test parents through the unchanged approved R0 Issue/Create path and distinct retained test custody; do not fabricate R0 accepted rows or bypass owner APIs to obtain fixtures.
+
+A10 is BLOCKED: `http://127.0.0.1:11434` version/tags requests fail; standard Ollama binary/model paths were absent. No model pull, server start, substitute provider or real generation occurred. The exact candidate/model digest remains fixed. Next bounded execution must establish/qualify the precise local provider artifact and configuration under the already granted resource permission, finish the remaining fault tests with fresh authentic parents, then run the five fixed suitability cases once. Only after these pass may the actual R1 schema/source activation and one marker demonstration proceed (A12). No guarantee of semantic quality, provider/GPU termination, physical-power-loss behavior or independent custody is asserted.
+
+The qualification harness requires `NEXORA_R1_SOURCE_ID` equal to the current reviewed source-tree SHA and writes its report exclusively. Source changes require requalification/review; no silent hash amendment. Operational provisioning is gated by `acceptance-results.json` with A01–A11/A13/A14 PASS; A12 remains the post-activation demonstration, avoiding a circular prerequisite.
+
+## Prior preparation checkpoint (retained history)
+
+# R1-M1 preparation checkpoint
+
+Date: 2026-12-18 (Asia/Tokyo). Status: **DESIGN PREPARED; ADR-017 PROPOSED**.
+
+## Approved objective and scope
+
+Owner approved R1-M1 and requested the exact R1 protocol, ADR draft, finite file allowlist and SQL draft first. Code, DB, Git and Docker action permission and necessary dependencies/resources are retained, subject to concrete architecture/security/resource checks. Current delivery is seven documentation/navigation/SQL-draft files only; no operational R1 code, dependency, DB or Docker change.
+
+## Branch and baseline
+
+`codex/r1-m1-protocol`, isolated worktree based on C38 `b73ec6e1d3c27337fca0b770353ebfceffa62e50`. Worktree attached to this chat. No commit, push, PR or merge performed. Existing original/C38/C38-contract worktrees preserved.
+
+## Completed artifacts
+
+- [ADR-017](../adr/ADR-017-bounded-local-r1-text-inference.md): proposed scoped exception, child Run lifecycle, separate current authority and new R1 custody disposition.
+- [Execution contract](R1-M1-execution-contract.md): strict wire/canonical framing, SQL/HTTP effect gap, irrevocable claim, cancellation, restart, budgets, five-fixture suitability and A01–A14.
+- [File allowlist](R1-M1-file-allowlist.md): exact preparation and subsequent implementation paths.
+- [SQL draft](R1-M1-schema.draft.sql): three owned additive schemas, default-disabled policy, request/gate/event constraints, terminal immutability, bounded follow-ups, explicit missing entry-point requirements. Unconditional abort and final ROLLBACK; unapplied and not deployable.
+- AGENTS.md and ADR index: dated R1 preparation scope and Proposed navigation, preserving historical authorization and Accepted ADR bodies.
+
+## Verification
+
+PASS (executed 2026-12-18): a read-only Python validation checked exact seven-file scope, no deletions, relative Markdown links/fences, whitespace/newlines, absence of private-home/private-key strings, SQL draft abort-before-DDL and final ROLLBACK, no executable GRANT/DROP/TRUNCATE, paired SQL dollar delimiters, A01–A14 coverage, unchanged prior ADR bodies and clean original C38 operational worktree. The finalized C38 evidence index was rehashed successfully without modification. `git diff --check` exited 0. These checks do not parse or execute PostgreSQL or prove SQL behavior. No model qualification, application test, DB parser/apply, live boundary test, build, vulnerability scan or Docker command is needed or claimed for this design-only batch. SQL procedure implementations, aggregate accounting/deferred invariants, role qualification and runtime behavior remain unverified. A draft SQL guard is not a tested operational control.
+
+## Remaining gates and exact next action
+
+1. Owner review/acceptance of the concrete ADR-017 + contract: specifically child linkage, permission linearization at acknowledged claim, no replay, synthetic-only fixtures and **new** owner-local R1 custody limitations. Broad batch/action permission is already granted; no repeated category approval is requested.
+2. Once accepted, implement owner/Runtime/inference/adapter/CLI behavior behind disabled grants using the finite allowlist. Complete reviewed SQL entry points/provisioning manifest and actual cross-owner ACL tests before any DB apply.
+3. Qualify current toolchain/dependencies/provider/model/resources for the changed workload. Current installed model/server state is UNKNOWN; no model pulled or daemon started here. Model quality may block activation; no substitute is auto-selected.
+4. Execute A01–A14, then one scoped marker demonstration and a separate R1 evidence/handoff packet. Never rerun exhausted R0 one-shot fixtures, rewrite C38 evidence, promote its accepted network uncertainty, or declare independent custody.
+
+Constitution §§3/9 supply the exact architecture acceptance gate; the skills do not add a separate approval requirement. R1 activation, general gate closure and production readiness are not asserted by this checkpoint.

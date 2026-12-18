@@ -54,6 +54,10 @@ separately gated. General O1–O5 remain OPEN. See the
 [execution contract](../implementation/C38-r0-pilot-execution-contract.md).
 No general gate closure or operational activation is implied.
 
+## R1-M1 accepted continuation
+
+[ADR-017 — Bounded local R1 text inference](ADR-017-bounded-local-r1-text-inference.md) is **Accepted for exact R1-M1 scope by explicit owner approval on 2026-12-18**, with activation conditional on qualification. The bounded batch includes an exact [execution contract](../implementation/R1-M1-execution-contract.md), [finite file allowlist](../implementation/R1-M1-file-allowlist.md) and [unapplied SQL draft](../implementation/R1-M1-schema.draft.sql). It proposes a separate child Run, current execution authority and explicit new custody/dispatch semantics; R0 permission is not promoted.
+
 ## Roadmap and dependencies
 
 ADR-001, ADR-002, ADR-003, ADR-004 and ADR-005 are Accepted. The sequence below includes those records and future roadmap items. ADR-006 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-007 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-008 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-009 is Accepted with explicit human project-owner approval dated 2026-10-05. ADR-010 is Accepted with explicit human project-owner architecture approval dated 2026-10-05. Acceptance does not authorize implementation. ADR-011 is Accepted with explicit human project-owner architecture approval dated 2026-10-06. Acceptance does not authorize implementation. ADR-012 is Accepted with explicit human project-owner architecture approval dated 2026-10-06. The currently planned foundation architecture is complete; acceptance does not authorize implementation. This is the final currently planned foundation architecture decision; no implementation or additional architecture decision is authorized. The reasoning sequence is:
