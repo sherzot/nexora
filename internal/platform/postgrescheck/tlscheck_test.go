@@ -12,6 +12,7 @@ import (
 	"encoding/hex"
 	"encoding/pem"
 	"errors"
+	"github.com/jackc/pgx/v5/pgconn"
 	"io"
 	"math/big"
 	"net"
@@ -277,5 +278,117 @@ func TestTLSHandshakeDeadlineReturnsClosableConnection(t *testing.T) {
 	}
 	if e = connection.Close(); e != nil {
 		t.Fatal(e)
+	}
+}
+
+// Security amendment: a certificate-valid peer must not skip the required
+// authentication exchange, with OR without an AuthenticationOk message.
+func TestTLSRejectsAuthenticationCompletionBypass(t *testing.T) {
+	for _, mode := range []string{"no-auth-message", "auth-ok-without-scram", "binding-without-scram"} {
+		t.Run(mode, func(t *testing.T) {
+			key, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+			if e != nil {
+				t.Fatal(e)
+			}
+			root := &x509.Certificate{SerialNumber: big.NewInt(10), IsCA: true, BasicConstraintsValid: true, KeyUsage: x509.KeyUsageCertSign, NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(time.Hour)}
+			der, e := x509.CreateCertificate(rand.Reader, root, root, &key.PublicKey, key)
+			if e != nil {
+				t.Fatal(e)
+			}
+			ca, e := x509.ParseCertificate(der)
+			if e != nil {
+				t.Fatal(e)
+			}
+			leaf := &x509.Certificate{SerialNumber: big.NewInt(11), IPAddresses: []net.IP{net.ParseIP("127.0.0.1")}, KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}, NotBefore: root.NotBefore, NotAfter: root.NotAfter}
+			cert, e := x509.CreateCertificate(rand.Reader, leaf, ca, &key.PublicKey, key)
+			if e != nil {
+				t.Fatal(e)
+			}
+			listener, e := net.Listen("tcp", "127.0.0.1:0")
+			if e != nil {
+				t.Fatal(e)
+			}
+			defer listener.Close()
+			hash := sha256.Sum256(der)
+			cfg, e := tlsConfig(TLSSettings{Port: uint16(listener.Addr().(*net.TCPAddr).Port), Password: strings.Repeat("a", 64), CAPEM: pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}), CASHA256: hex.EncodeToString(hash[:])})
+			if e != nil {
+				t.Fatal(e)
+			}
+			if mode == "binding-without-scram" {
+				cfg.RequireAuth = ""
+			} // Isolate binding policy.
+			validated := false
+			cfg.ValidateConnect = func(context.Context, *pgconn.PgConn) error { validated = true; return nil }
+			done := make(chan error, 1)
+			go func() {
+				raw, e := listener.Accept()
+				if e != nil {
+					done <- e
+					return
+				}
+				defer raw.Close()
+				raw.SetDeadline(time.Now().Add(3 * time.Second))
+				request := make([]byte, 8)
+				if _, e = io.ReadFull(raw, request); e != nil {
+					done <- e
+					return
+				}
+				if binary.BigEndian.Uint32(request[:4]) != 8 || binary.BigEndian.Uint32(request[4:]) != 80877103 {
+					done <- errors.New("not SSLRequest")
+					return
+				}
+				if _, e = raw.Write([]byte("S")); e != nil {
+					done <- e
+					return
+				}
+				server := tls.Server(raw, &tls.Config{Certificates: []tls.Certificate{{Certificate: [][]byte{cert}, PrivateKey: key}}, MinVersion: tls.VersionTLS13, MaxVersion: tls.VersionTLS13})
+				if e = server.Handshake(); e != nil {
+					done <- e
+					return
+				}
+				length := make([]byte, 4)
+				if _, e = io.ReadFull(server, length); e != nil {
+					done <- e
+					return
+				}
+				n := binary.BigEndian.Uint32(length)
+				if n < 8 || n > 65536 {
+					done <- errors.New("invalid startup")
+					return
+				}
+				if _, e = io.CopyN(io.Discard, server, int64(n-4)); e != nil {
+					done <- e
+					return
+				}
+				response := []byte{}
+				if mode != "no-auth-message" {
+					response = append(response, []byte{'R', 0, 0, 0, 8, 0, 0, 0, 0}...)
+				}
+				response = append(response, []byte{'Z', 0, 0, 0, 5, 'I'}...)
+				if _, e = server.Write(response); e != nil {
+					done <- e
+					return
+				}
+				one := make([]byte, 1)
+				nread, _ := server.Read(one)
+				if nread > 0 && one[0] != 'X' {
+					done <- errors.New("application query leaked before required authentication")
+					return
+				}
+				done <- nil
+			}()
+			ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+			defer cancel()
+			conn, e := pgconn.ConnectConfig(ctx, cfg)
+			if conn != nil {
+				conn.Close(ctx)
+			}
+			if peerErr := <-done; peerErr != nil {
+				t.Fatal(peerErr)
+			}
+			if e == nil || conn != nil || validated {
+				t.Fatal("certificate-valid peer bypassed required authentication/binding")
+			}
+		})
 	}
 }

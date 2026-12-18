@@ -39,7 +39,20 @@ Only the owner may authorize acceptance or retirement of accepted decisions. Pre
 
 | Record | Status | Scope |
 | --- | --- | --- |
+| [ADR-013 — Trusted Run creation and immutable launch attribution](ADR-013-run-launch-attribution-creation-preconditions.md) | Accepted; owner decision 2026-10-21 | Architecture/specification only; general O1–O5 remain OPEN; bounded C38 ratification is recorded separately |
+| [ADR-015 — Local admission consistency preflight](ADR-015-local-admission-consistency-preflight.md) | Proposed, not Accepted | Preserved local experiment/proposal history; no general operational authority |
 | [ADR-014 — Local Run admission pilot](ADR-014-local-run-admission-pilot.md) | Accepted direction, feasibility gated; owner decision 2026-11-27 | Non-dispatching R0 direction only; no O1–O5 closure, provisioning, schema or execution approval |
+
+## C38 bounded operational protocol
+
+[ADR-016 — Bounded local R0 admission protocol](ADR-016-bounded-local-r0-admission-protocol.md)
+is **Accepted for the exact Created-only C38 scope** by explicit owner decision
+on2026-12-04. Implementation is authorized under its conditions; provisioning
+requires the stated real security checks, and operational activation remains
+separately gated. General O1–O5 remain OPEN. See the
+[C38 owner record](../governance/C38-r0-pilot-owner-decision.md) and
+[execution contract](../implementation/C38-r0-pilot-execution-contract.md).
+No general gate closure or operational activation is implied.
 
 ## Roadmap and dependencies
 
