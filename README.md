@@ -1,113 +1,89 @@
 # NEXORA
 
-**AI-native Virtual Engineering Organization — governed engineering workflows, agent architecture, and a synthetic Virtual Office.**
+**An AI-native virtual engineering organization, directed by people.**
 
-NEXORA explores how specialized AI agents and human operators could collaborate on software engineering work while preserving explicit ownership, security boundaries, evidence, and human decision authority.
+NEXORA's mission is to help people turn ideas into working software through coordinated teams of specialized AI agents. It brings project planning, architecture, implementation, testing, security and review into a shared engineering workspace, with explicit human direction, clear responsibilities and verifiable outcomes.
 
-> **Development status (repository audit: 2026-12-05 JST):** This repository contains Go foundation components, local fixed-fixture demonstrations, a development-only Virtual Office frontend, local model review utilities, architecture decisions, and regression tests. These components **do not constitute an operational autonomous engineering platform or production deployment**.
+The long-term goal is a virtual engineering organization that can carry work from an initial request through delivery, while keeping consequential decisions under human control. The Virtual Office makes that work visible; the platform provides the underlying identity, workflow, execution and evidence boundaries.
 
-[Explore the Virtual Office](web/virtual-office/README.md) · [Runtime demonstration](cmd/runtime-demo/README.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [ADRs](docs/adr/README.md) · [Development governance](DEVELOPMENT_CONSTITUTION.md)
+[Vision & architecture](docs/architecture/ARCHITECTURE.md) · [Virtual Office](web/virtual-office/README.md) · [Current delivery checkpoint](docs/implementation/R1-M1-checkpoint.md) · [Architecture decisions](docs/adr/README.md) · [Contributing](AGENTS.md)
 
----
+## Why NEXORA
 
-## 01 / What exists today
+Software delivery involves more than generating code. Requirements, design choices, implementation, tests, security checks and review need to stay connected. NEXORA aims to make that collaboration understandable and accountable, so people can direct the work, inspect its progress and judge its results.
 
-| Area | Repository evidence | Capability boundary |
+Its intended teams include project management, architecture, backend, frontend, QA, security, platform and review specialists. Each role has an explicit responsibility; access and authority depend on current policy and approved scope.
+
+## What we are building
+
+| Goal | Intended experience |
+| --- | --- |
+| Human-directed collaboration | People set objectives, define constraints and approve consequential actions. |
+| Specialized AI teams | Agents coordinate around engineering responsibilities and shared delivery goals. |
+| Visible engineering work | A Virtual Office presents tasks, progress, ownership and outcomes in one workspace. |
+| Governed execution | Identity, permissions, approvals and isolation constrain what each operation may do. |
+| Verifiable delivery | Tests, reviews, immutable attribution and retained evidence support completion claims. |
+| Organizational knowledge | Sophia's planned knowledge and retrieval responsibilities support continuity across work. |
+
+These describe the product direction. The implementation status below identifies what has been delivered so far.
+
+## Current implementation
+
+**Development stage: foundation components, a synthetic Virtual Office and verified bounded local pilots.** The complete autonomous engineering organization remains a product goal; production deployment and general-purpose agent execution are outside the delivered scope.
+
+| Area | Available today | Evidence and boundary |
 | --- | --- | --- |
-| Go foundation | [`cmd/nexora`](cmd/nexora), [`internal`](internal) | Local HTTP skeleton, domain and identity contracts; not a deployed control plane |
-| Run lifecycle | [Runtime implementation records](docs/implementation/phase-03-agent-run-lifecycle.md), [versioned transitions](docs/implementation/phase-04-versioned-run-transition-preparation.md) | Pure local lifecycle and immutable transition preparation; not durable creation or dispatch |
-| Virtual Office | [`web/virtual-office`](web/virtual-office/README.md) | React/TypeScript with 2D and Three.js presentation; synthetic data, no operational agents |
-| Local runtime demo | [`cmd/runtime-demo`](cmd/runtime-demo/README.md) | Fixed-fixture scenario execution; no authoritative Run commit or workflow orchestration |
-| Local model console | [`cmd/model-console`](cmd/model-console/README.md) | Separate local review utility for explicitly submitted text; responses are unverified |
-| Architecture & governance | [Architecture context](docs/architecture/ARCHITECTURE.md), [ADR index](docs/adr/README.md) | Decisions and specifications; **acceptance does not imply implementation** |
-| Verification evidence | Go test sources; [Virtual Office test notes](web/virtual-office/README.md) | Existing source files and historical local verification reports; not a current GitHub CI pass |
+| Go foundation | Domain and identity contracts, local HTTP skeleton, Run lifecycle and immutable transition preparation | [Architecture](docs/architecture/ARCHITECTURE.md), [transition preparation](docs/implementation/phase-04-versioned-run-transition-preparation.md) |
+| Virtual Office | React/TypeScript interface with 2D and Three.js presentation | [Frontend guide](web/virtual-office/README.md); its agents, tasks and approval displays use synthetic fixtures |
+| Local R0 pilot | Scoped Created-only Run admission and durable PostgreSQL records | [R0 pilot guide](dev/nexora/README.r0-pilot.md), [merged delivery](https://github.com/sherzot/nexora/pull/55) |
+| Local R1 pilot | Scoped local text inference, one child per parent, irreversible dispatch claim, cancellation and retained custody evidence | [R1 checkpoint](docs/implementation/R1-M1-checkpoint.md), [merged delivery](https://github.com/sherzot/nexora/pull/56) |
+| Developer utilities | Fixed-fixture Runtime scenarios and a separate local model review console | [Runtime demo](cmd/runtime-demo/README.md), [model console](cmd/model-console/README.md) |
+| Architecture and governance | Accepted decisions, bounded delivery contracts and human approval requirements | [ADR index](docs/adr/README.md), [Development Constitution](DEVELOPMENT_CONSTITUTION.md) |
 
-**Important:** The Virtual Office explicitly uses synthetic fixtures. Its task, agent, workflow, review, and approval labels are visual demonstrations, **not operational permissions, execution, or actual approval decisions**.
+The latest R1 delivery passed five exact local model qualification fixtures once each and completed one real marker demonstration. Two concurrent requests for the same token produced one child Run and one provider call. Four-language historical lookup, conflict rejection and current READ revocation were verified. The earlier failed qualification remains retained in the evidence history.
 
-## 02 / Architecture direction
+Those results establish the recorded local synthetic-text scope. They do not establish general coding quality, production readiness, arbitrary Tool/MCP execution or autonomous end-to-end software delivery. The Virtual Office remains a synthetic presentation rather than a live control surface for these pilots. See the [R1 checkpoint](docs/implementation/R1-M1-checkpoint.md) for exact verification, operational stop state and custody limitations.
 
-The following is a **conceptual relationship**, not a diagram of deployed services:
+## Architecture direction
+
+The intended flow connects human goals to accountable engineering outcomes:
 
 ```text
-Human operator
-     |
-     v
-Virtual Office (synthetic presentation)
-     |
-     v
-Proposed governed engineering workflows
-     |-- Identity, policy and human approval boundaries
-     |-- NEXORA-owned Run lifecycle and orchestration contracts
-     |-- Tool / MCP integration boundaries
-     |-- Sandbox and execution isolation
-     `-- Sophia knowledge and retrieval
+Human direction and approved scope
+                |
+                v
+Coordinated engineering roles and workflows
+                |
+                v
+Policy-controlled Run and execution boundaries
+                |
+                v
+Tests, review, retained evidence and delivery
 ```
 
-The accepted foundation architecture separates **domain authority** from infrastructure and adapters. It specifies a modular Go control-plane direction, selective service separation where justified, and explicit security, human approval, and audit responsibilities.
+The Virtual Office is the presentation layer. Domain authority stays with the relevant platform owners, independently of what the interface displays. The architecture follows inward dependencies, explicit ownership and selective service separation where workload or isolation needs justify it.
 
-- [Architecture context and decision status](docs/architecture/ARCHITECTURE.md)
-- [Architecture principles](docs/architecture/principles.md)
-- [Accepted foundation ADRs and later bounded decisions](docs/adr/README.md)
-- [Development Constitution](DEVELOPMENT_CONSTITUTION.md)
+Read the [architecture context](docs/architecture/ARCHITECTURE.md), [principles](docs/architecture/principles.md) and [ADR index](docs/adr/README.md) for the distinction between accepted design and implemented capabilities.
 
-The ADR index is the authoritative source for each decision's status. No diagram or README text grants implementation, deployment, or merge authorization.
+## Explore locally
 
-## 03 / Explore locally
+Start with the guide for the component you want to inspect. The root Go module currently requires **Go 1.27.5**; frontend and operational pilots have separate environment and dependency requirements.
 
-### Go HTTP skeleton
+| Component | Guide |
+| --- | --- |
+| Local HTTP skeleton | [Phase 1 foundation](docs/implementation/phase-01-repository-foundation.md) |
+| Fixed-fixture Run scenarios | [Runtime demonstration](cmd/runtime-demo/README.md) |
+| Synthetic 2D/3D workspace | [Virtual Office](web/virtual-office/README.md) |
+| Local text review utility | [Model console](cmd/model-console/README.md) |
+| Scoped PostgreSQL admission | [R0 pilot](dev/nexora/README.r0-pilot.md) |
+| Qualified local text inference | [R1 pilot](dev/nexora/README.r1-pilot.md) |
 
-The root README historically documents a local HTTP skeleton and its liveness/readiness routes:
+Operational guides describe deliberately bounded, stateful journeys. Consult their current checkpoints before execution; completed demonstrations and frozen fault fixtures must be preserved rather than reset or replayed.
 
-```sh
-go run ./cmd/nexora
-```
+## Verification and contributions
 
-Default bind: `127.0.0.1:8080`. `GET /health/live` and `GET /health/ready` are **skeleton checks**, not production health guarantees. See [Phase 1 documentation](docs/implementation/phase-01-repository-foundation.md) for environment constraints, safe startup options, and exact verification instructions.
+Verification is part of delivery. The latest R1 checkpoint records focused race and architecture checks, static analysis, builds, the full Go suite, real SQL fault tests, model qualification and the operational demonstration. These are retained local results; this repository has no configured GitHub Actions checks for that delivery.
 
-### Run lifecycle demonstration
-
-```sh
-go run ./cmd/runtime-demo --scenario=all
-```
-
-This uses fixed synthetic fixtures and does not create, authorize, persist, queue, or dispatch real Runs. Review the [runtime-demo guide](cmd/runtime-demo/README.md) before execution, especially its isolated toolchain instructions.
-
-### Synthetic Virtual Office
-
-See the [Virtual Office guide](web/virtual-office/README.md) for supported views, fixture boundaries, pinned dependencies, guarded build steps, browser-test records, and prerequisites.
-
-**Do not install dependencies, start a preview server, or claim a verified deployment merely from this README.** Follow the repository's separate owner-authorization and dependency-availability requirements.
-
-### Local model review console
-
-See [`cmd/model-console/README.md`](cmd/model-console/README.md). The console is a separate loopback-only developer utility. It is **not** an agent operating system, operational approval UI, or trusted assistant; its text answers remain unverified.
-
-## 04 / Engineering verification
-
-Source materials describe focused and historical local checks. For a duly authorized development environment, the Go foundation documentation lists commands such as:
-
-```sh
-gofmt -l cmd internal
-go vet ./...
-go test ./...
-go test -race ./...
-go build ./...
-git diff --check
-```
-
-These commands are **reference instructions only**: they were **not executed as part of this documentation candidate**. The Virtual Office's Node/TypeScript/browser checks require its own approved environment and are documented separately. The audited repository does not have a verified `.github/workflows` CI pipeline; do not interpret test source files or historical evidence as current CI status.
-
-## 05 / Governance and boundaries
-
-NEXORA is governed by the [Development Constitution](DEVELOPMENT_CONSTITUTION.md) and [agent instructions](AGENTS.md). The [delivery-driven engineering policy](docs/governance/delivery-driven-engineering-policy.md) requires scope-specific owner approval for consequential work.
-
-- **Architecture decisions are not delivery authorization.** Accepted ADRs do not independently permit implementation or deployment.
-- **Local demonstration is not operational capability.** Synthetic Virtual Office states and prepared Runtime candidates grant no authority or real-world effects.
-- **Blocked/deferred concerns remain blocked/deferred.** Do not infer durable Run creation/admission/dispatch, production Tool/MCP calls, autonomous code execution, usable approval decisions, PostgreSQL integration, or production deployment from existing prototypes.
-- **Preserve evidence and review gates.** Do not claim fresh verification, delete files, force-push, merge, or deploy without the relevant authorization.
-
-For live ownership, unresolved obligations and the latest bounded approvals, consult the individual governance records and accepted ADRs rather than relying on the older historical phase summary.
-
----
+Contributions follow the [Development Constitution](DEVELOPMENT_CONSTITUTION.md), [contributor instructions](AGENTS.md) and [delivery-driven engineering policy](docs/governance/delivery-driven-engineering-policy.md). Work stays within a concrete approved scope, respects accepted architecture, preserves evidence and reports actual verification and remaining uncertainty.
 
 **NEXORA — Build with purpose. Govern with evidence.**
