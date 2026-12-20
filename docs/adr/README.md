@@ -76,3 +76,7 @@ ADR-001, ADR-002, ADR-003, ADR-004 and ADR-005 are Accepted. The sequence below 
 12. ADR-012 — Deployment Architecture: local → development → staging → production → distributed runtime; justify Kubernetes
 
 The intended reasoning chain is ADR-001 → ADR-002 → ADR-003 → ADR-004 → ADR-005 → ADR-006 → ADR-007 → ADR-008 → ADR-009 → ADR-010 → ADR-011 → ADR-012. It is not permission to postpone security until ADR-009. Cross-cutting constraints apply from the start; later ADRs feed conflicts back into earlier proposals or supersession review.
+
+## Proposed Office observation boundary
+
+[ADR-018 — Local read-only Run monitor](ADR-018-local-read-only-run-monitor.md) is **Accepted for exact Office-M1 scope**, with explicit owner approval on 2026-12-19 covering architecture, implementation, tests and conditional reviewed merge. Earlier preparation status is historical. See [Office-M1](../implementation/Office-M1-run-monitor-contract.md).

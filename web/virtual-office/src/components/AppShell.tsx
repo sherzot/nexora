@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DemoNotice } from './DemoNotice';
 
 const navigation = [
+  { key: 'runs', href: '/monitor.html#/runs', label: 'Run Monitor', mark: '09' },
   { key: 'office', href: '#/office', label: 'Virtual Office', mark: '01' },
   { key: 'agents', href: '#/agents', label: 'Agent Directory', mark: '02' },
   { key: 'tasks', href: '#/tasks', label: 'Task Board', mark: '03' },
@@ -33,15 +34,15 @@ export function AppShell({ active, theme, reducedMotion, onTheme, children }: {
       <button ref={toggle} className="menu-toggle" aria-controls="workspace-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>Navigation <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
       <nav id="workspace-navigation" className={menuOpen ? 'navigation is-open' : 'navigation'} aria-label="Main navigation">
         <p className="nav-heading">WORKSPACE</p>
-        {navigation.map((item) => <a key={item.key} href={item.href} aria-current={active === item.key ? 'page' : undefined} onClick={() => setMenuOpen(false)}><span className="nav-mark" aria-hidden="true">{item.mark}</span>{item.label}</a>)}
+        {navigation.map((item) => <a key={item.key} href={active === 'runs' && item.key !== 'runs' ? `/` + item.href : item.href} aria-current={active === item.key ? 'page' : undefined} onClick={() => setMenuOpen(false)}><span className="nav-mark" aria-hidden="true">{item.mark}</span>{item.label}</a>)}
       </nav>
       <div className="sidebar-footer"><span className="workspace-monogram">N</span><div><strong>Design workspace</strong><span>Local demonstration</span></div></div>
     </aside>
     <div className="workspace-shell">
-      <header className="topbar"><div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{navigation.find((item) => item.key === active)?.label ?? 'Page not found'}</strong></div><div className="workspace-actions"><span className="workspace-tag">LOCAL · SYNTHETIC</span><button type="button" className="theme-toggle" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☾ Dark' : '☀ Light'}</button></div></header>
-      <DemoNotice />
+      <header className="topbar"><div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{navigation.find((item) => item.key === active)?.label ?? 'Page not found'}</strong></div><div className="workspace-actions"><span className="workspace-tag">{active === 'runs' ? 'ACTUAL READ · SYNTHETIC WORKLOAD' : 'LOCAL · SYNTHETIC'}</span><button type="button" className="theme-toggle" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☾ Dark' : '☀ Light'}</button></div></header>
+      {active === 'runs' ? <p role="note">Actual retained Run data · Read-only · No execution controls</p> : <DemoNotice />}
       <main id="main-content" tabIndex={-1}>{children}</main>
-      <footer className="page-footer"><span>NEXORA · Local concept workspace</span><span>No backend connected</span></footer>
+      <footer className="page-footer"><span>NEXORA · Local concept workspace</span><span>{active === 'runs' ? 'Owner-paired read-only backend' : 'No backend connected'}</span></footer>
     </div>
   </div>;
 }
