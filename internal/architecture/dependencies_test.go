@@ -32,6 +32,9 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
+		// ADR-018 read-only adapter; no direct DB/provider or generic execution edge.
+		"internal/platform/runmonitor": {module + "internal/inference": true, module + "internal/platform/r1pilot": true, module + "internal/platform/localpeer": true},
+		"cmd/run-monitor":              {module + "internal/platform/runmonitor": true, module + "internal/platform/r1pilot": true},
 		// ADR-017: explicit R1 owner/application/adapter edges, no conformance reuse.
 		"internal/r1security":        {},
 		"internal/r1definition":      {},
@@ -121,13 +124,15 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	// Narrow mechanisms for the new developer-only slice. These do not widen
 	// any existing Runtime, identity, HTTP skeleton or demo package permission.
 	probeStandard := map[string]map[string]bool{
-		"internal/r1security":        {"errors": true, "strings": true},
-		"internal/r1definition":      {},
-		"internal/inference":         {"context": true, "encoding/hex": true, "errors": true, "strings": true},
-		"internal/platform/r1ollama": {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "mime": true, "net": true, "net/http": true, "strings": true, "time": true, "unicode/utf8": true},
-		"internal/platform/r1pilot":  {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/binary": true, "encoding/hex": true, "encoding/json": true, "encoding/pem": true, "errors": true, "io": true, "net": true, "os": true, "path/filepath": true, "runtime": true, "strconv": true, "strings": true, "sync": true, "sync/atomic": true, "syscall": true, "time": true, "unicode/utf8": true},
-		"cmd/r1-pilot":               {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
-		"cmd/r1-admin":               {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
+		"internal/platform/runmonitor": {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/subtle": true, "encoding/hex": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "mime": true, "net": true, "net/http": true, "net/url": true, "os": true, "path/filepath": true, "strconv": true, "strings": true, "sync": true, "syscall": true, "time": true, "unicode/utf8": true},
+		"cmd/run-monitor":              {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
+		"internal/r1security":          {"errors": true, "strings": true},
+		"internal/r1definition":        {},
+		"internal/inference":           {"context": true, "encoding/hex": true, "errors": true, "strings": true},
+		"internal/platform/r1ollama":   {"bytes": true, "context": true, "encoding/json": true, "errors": true, "fmt": true, "io": true, "mime": true, "net": true, "net/http": true, "strings": true, "time": true, "unicode/utf8": true},
+		"internal/platform/r1pilot":    {"bytes": true, "context": true, "crypto/rand": true, "crypto/sha256": true, "crypto/tls": true, "crypto/x509": true, "encoding/binary": true, "encoding/hex": true, "encoding/json": true, "encoding/pem": true, "errors": true, "io": true, "net": true, "os": true, "path/filepath": true, "runtime": true, "strconv": true, "strings": true, "sync": true, "sync/atomic": true, "syscall": true, "time": true, "unicode/utf8": true},
+		"cmd/r1-pilot":                 {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
+		"cmd/r1-admin":                 {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
 
 		"cmd/r0-admin":              {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true},
 		"cmd/r0-pilot":              {"context": true, "encoding/json": true, "fmt": true, "io": true, "os": true, "os/signal": true, "syscall": true},
@@ -175,10 +180,12 @@ func TestImplementedDependencyDirection(t *testing.T) {
 		},
 	}
 	probeTestStandard := map[string]map[string]bool{
-		"internal/r1security":        {"testing": true},
-		"internal/r1definition":      {"testing": true},
-		"internal/inference":         {"testing": true},
-		"internal/platform/r1ollama": {"net/http/httptest": true, "os": true, "path/filepath": true, "sync/atomic": true, "testing": true},
+		"internal/platform/runmonitor": {"testing": true, "net/http/httptest": true, "runtime": true, "sync/atomic": true},
+		"cmd/run-monitor":              {"bytes": true, "testing": true, "strings": true},
+		"internal/r1security":          {"testing": true},
+		"internal/r1definition":        {"testing": true},
+		"internal/inference":           {"testing": true},
+		"internal/platform/r1ollama":   {"net/http/httptest": true, "os": true, "path/filepath": true, "sync/atomic": true, "testing": true},
 		// Loopback HTTP is confined to the injected crash-window test receiver.
 		"internal/platform/r1pilot": {"net/http": true, "net/http/httptest": true, "testing": true, "crypto/ecdsa": true, "crypto/x509/pkix": true, "crypto/elliptic": true, "math/big": true, "os/exec": true},
 		"cmd/r1-pilot":              {"bytes": true, "testing": true},

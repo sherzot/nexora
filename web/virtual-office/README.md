@@ -1,3 +1,11 @@
+# Office-M1 read-only connection
+
+The new Run Monitor observes one actual retained R1 synthetic-text child through an owner-paired local read-only bridge. The original Office/agent/task/simulation views remain synthetic. [ADR-018](../../docs/adr/ADR-018-local-read-only-run-monitor.md), [the contract](../../docs/implementation/Office-M1-run-monitor-contract.md) and [operator guide](../../cmd/run-monitor/README.md) define its limits.
+
+Use the reviewed Go static server and dedicated `/monitor.html#/runs` document; the original index preserves `connect-src 'none'`. Do not use Vite dev/preview for Office-M1: the pinned Vite8.3.5 version has [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). The guarded build denies network; the critical audit result remains retained, with its guarded-build/Go-static reachability disposition independently reviewed. Dependency remediation remains required before a Vite dev-server workload. No package/lockfile or native policy was changed.
+
+Verified locally: actual kernel-peer pairing, current authorized R1 read, READ revoke/restore, keyboard, desktop/mobile, no browser storage/cookies and synthetic-document separation. Injected API browser tests separately cover inert text, visibility, malformed/unavailable responses and expiry. These tests do not launch a model or create a Run. See [the latest checkpoint](../../docs/implementation/Office-M1-checkpoint.md) for exact remaining gates. Earlier status sections below retain their historical scope.
+
 # NEXORA Hybrid Virtual Office — mock frontend foundation
 
 Development-only mock UI. Every agent, room, task, workflow presentation,

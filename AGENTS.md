@@ -10,6 +10,10 @@ Follow the [Delivery-Driven Engineering Policy](docs/governance/delivery-driven-
 
 ## Current authorized scope
 
+The owner explicitly accepted ADR-018 and the Office-M1 contract on 2026-12-19, including fixed-scope local browser read delegation, implementation/tests, one actual read-only demonstration, verified feature publication/draft PR to main and conditional normal merge after genuine review/protections. Preserve earlier preparation language as history. Finite allowlist and all exclusions remain; no new model dispatch, SQL schema, dependency, Docker topology, deletion or deployment.
+
+Owner direction on 2026-12-19 starts Office-M1: connect Virtual Office to actual retained Run information. Current preparation is limited to Proposed ADR-018, its ADR-index link, Office-M1 contract/checkpoint and this scope record. Exact new browser read delegation requires owner acceptance under Constitution sections 3/9 before affected operational implementation. No new model dispatch, DB/Docker action, dependency or Git publication is authorized by this preparation. See [Office-M1 contract](docs/implementation/Office-M1-run-monitor-contract.md).
+
 The owner explicitly approved R1-M1-Q2: exact checkpoint label-prompt correction, preservation of the earlier FAIL, five revised qualification cases once, and conditional real demonstration/reviewed PR #56 merge. See the Q2 amendment in the R1-M1 contract; other boundaries and publication protections remain.
 
 On 2026-12-18 the owner explicitly authorized committing/pushing the ready work and merging via PR if review finds no blocking issue. Publish completed C38/R0 separately on `codex/c38-r0-operational` targeting `main`; publish the still-incomplete R1 work on `codex/r1-m1-protocol` as a draft stacked on C38 (or main after C38 merges). R1 qualification/acceptance gates remain open; this publication is not operational activation. Respect genuine review, required checks/protections, no auto-merge, no direct main push, and no branch/file deletion. Historical publication restrictions below retain their original scope.
