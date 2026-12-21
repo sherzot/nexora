@@ -2,7 +2,7 @@
 
 The new Run Monitor observes one actual retained R1 synthetic-text child through an owner-paired local read-only bridge. The original Office/agent/task/simulation views remain synthetic. [ADR-018](../../docs/adr/ADR-018-local-read-only-run-monitor.md), [the contract](../../docs/implementation/Office-M1-run-monitor-contract.md) and [operator guide](../../cmd/run-monitor/README.md) define its limits.
 
-Use the reviewed Go static server and dedicated `/monitor.html#/runs` document; the original index preserves `connect-src 'none'`. Do not use Vite dev/preview for Office-M1: the pinned Vite8.3.5 version has [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). The guarded build denies network; the critical audit result remains retained, with its guarded-build/Go-static reachability disposition independently reviewed. Dependency remediation remains required before a Vite dev-server workload. No package/lockfile or native policy was changed.
+Use the reviewed Go static server and dedicated `/monitor.html#/runs` document; the original index preserves `connect-src 'none'`. The subsequent [Vite remediation](../../docs/governance/Vite-critical-remediation.md) updates Vite to8.3.7 and Rolldown to1.2.18; its fresh audit reports zero findings. The earlier Office-M1 critical audit evidence remains historical. Continue using the network-denied guarded build and reviewed static-serving workflow; this patch grants no broader dev-server or deployment authority.
 
 Verified locally: actual kernel-peer pairing, current authorized R1 read, READ revoke/restore, keyboard, desktop/mobile, no browser storage/cookies and synthetic-document separation. Injected API browser tests separately cover inert text, visibility, malformed/unavailable responses and expiry. These tests do not launch a model or create a Run. See [the latest checkpoint](../../docs/implementation/Office-M1-checkpoint.md) for exact remaining gates. Earlier status sections below retain their historical scope.
 
@@ -31,10 +31,10 @@ Task/agent labels are presentation vocabulary, not Runtime lifecycle states.
 ## Dependency and execution boundary
 
 Current exact direct pins: react 19.2.4, react-dom 19.2.4, typescript 5.9.3,
-vite 8.3.5, @types/react 19.2.14, @types/react-dom 19.2.3, three 0.186.1 and
+vite 8.3.7, rolldown 1.2.18, @types/react 19.2.14, @types/react-dom 19.2.3, three 0.186.1 and
 @types/three 0.186.0. Commit `10f728e5441f660256caae5aee8de5f12bd2d841`
 added the two Three.js pins and six reviewed transitive records. The current
-lockfile is v3 with 55 non-root package records; all 47 C10 records are unchanged.
+lockfile is v3 with 55 non-root package records. Historical C11 qualification retained all 47 C10 records; the subsequent bounded security update changes the necessary Vite/Rolldown chain, as recorded in the remediation link above.
 C11-M1 adds a lazy-loaded procedural Three.js office with bounded orbit/pan/zoom,
 eight fixture-owned selectable markers and the existing React inspector. The
 original SVG is retained as the explicit 2D, mobile and WebGL-failure fallback. No plugin, router,
@@ -131,7 +131,7 @@ with `--cache "$APPROVED_NPM_CACHE"`, after verifying that the variable names an
 existing approved cache. Lifecycle scripts remain disabled; no automatic cache
 priming or artifact acquisition is provided here. Installation is script-disabled,
 not covered by the build sandbox. Portable offline cache provisioning is still
-undocumented and unverified. The unchanged lockfile includes other-platform
+undocumented and unverified. The reviewed lockfile includes other-platform
 optional packages; their presence does not authorize native execution.
 
 `npm run build` typechecks, then invokes `scripts/guarded-build.cjs`. The wrapper
@@ -145,7 +145,7 @@ retry. The Vite config loader is explicitly `native`; no dev server is started.
 The child receives an allowlisted environment rather than inherited Node/native
 loader overrides. The preload restricts ordinary `process.dlopen` calls to:
 
-- `@rolldown/binding-darwin-arm64@1.2.15` and its reviewed binary SHA-512.
+- `@rolldown/binding-darwin-arm64@1.2.18` and its reviewed binary SHA-512.
 - `lightningcss-darwin-arm64@1.33.0` and its reviewed binary SHA-512.
 
 The exact reviewed `fsevents@2.3.3` binary is denied before execution; Vite may

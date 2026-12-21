@@ -28,12 +28,12 @@ function fixture() {
 
 test('production policy pins exactly two allowed bindings and one expected denial', () => {
   assert.deepEqual(policy.map(({ name, version, allow }) => ({ name, version, allow })), [
-    { name: '@rolldown/binding-darwin-arm64', version: '1.2.15', allow: true },
+    { name: '@rolldown/binding-darwin-arm64', version: '1.2.18', allow: true },
     { name: 'lightningcss-darwin-arm64', version: '1.33.0', allow: true },
     { name: 'fsevents', version: '2.3.3', allow: false },
   ]);
   for (const item of policy) assert.match(item.sha512, /^[a-f0-9]{128}$/);
-  assert.equal(lockHash, '304c48feb9c924a28aa7051bede55af07500e53e96b8a80f3a7d26fe363ccaf2');
+  assert.equal(lockHash, '4bfabd995028679886c84ebeb922dac79007fb8525d70ff8baceb1327d2c0afd');
 });
 
 test('approved identity and hash are audited before and after mocked native loading', () => {
@@ -58,6 +58,14 @@ test('wrong package name or version fails closed', () => {
     assert.equal(inspectNative(root, f.file(0), f.io, f.rules).reason, 'package-identity-mismatch');
     assert.throws(() => f.guard.dlopen({}, f.file(0)), /package-identity-mismatch/); assert.equal(f.calls.length, 0);
   }
+});
+
+test('previous vulnerable binding identity is denied before loading', () => {
+  const f = fixture();
+  f.files.set(path.join(root, 'node_modules', policy[0].name, 'package.json'), JSON.stringify({ name: policy[0].name, version: '1.2.15' }));
+  assert.throws(() => f.guard.dlopen({}, f.file(0)), /package-identity-mismatch/);
+  assert.equal(f.calls.length, 0);
+  assert.equal(f.proc.exitCode, 1);
 });
 
 test('canonical native file or package-root escape is fatal', () => {
