@@ -1,0 +1,11 @@
+.task-brief { max-width: 70rem; margin-inline: auto; overflow-wrap: anywhere; }
+.task-brief label { display: grid; gap: .4rem; margin-block: .8rem; min-width: 0; }
+.task-brief input, .task-brief textarea { width: 100%; min-width: 0; box-sizing: border-box; color: inherit; background: var(--surface, transparent); border: 1px solid currentColor; padding: .7rem; border-radius: .3rem; font: inherit; }
+.task-brief textarea { min-height: 6rem; resize: vertical; }
+.task-brief small { display: block; }
+.task-brief fieldset { min-width: 0; margin-block: 1rem; }
+.task-brief pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+.brief-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.brief-actions label { max-width: 100%; }
+.brief-error { border: 2px solid currentColor; padding: 1rem; }
+.task-brief :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

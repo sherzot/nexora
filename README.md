@@ -34,7 +34,7 @@ These describe the product direction. The implementation status below identifies
 | Area | Available today | Evidence and boundary |
 | --- | --- | --- |
 | Go foundation | Domain and identity contracts, local HTTP skeleton, Run lifecycle and immutable transition preparation | [Architecture](docs/architecture/ARCHITECTURE.md), [transition preparation](docs/implementation/phase-04-versioned-run-transition-preparation.md) |
-| Virtual Office | React/TypeScript interface with 2D and Three.js presentation | [Frontend guide](web/virtual-office/README.md); its agents, tasks and approval displays use synthetic fixtures |
+| Virtual Office | React/TypeScript 2D/3D presentation, read-only Run Monitor and human-authored Task Brief import/export | [Frontend guide](web/virtual-office/README.md); its agents, tasks and approval displays use synthetic fixtures |
 | Local R0 pilot | Scoped Created-only Run admission and durable PostgreSQL records | [R0 pilot guide](dev/nexora/README.r0-pilot.md), [merged delivery](https://github.com/sherzot/nexora/pull/55) |
 | Local R1 pilot | Scoped local text inference, one child per parent, irreversible dispatch claim, cancellation and retained custody evidence | [R1 checkpoint](docs/implementation/R1-M1-checkpoint.md), [merged delivery](https://github.com/sherzot/nexora/pull/56) |
 | Developer utilities | Fixed-fixture Runtime scenarios and a separate local model review console | [Runtime demo](cmd/runtime-demo/README.md), [model console](cmd/model-console/README.md) |
@@ -42,7 +42,7 @@ These describe the product direction. The implementation status below identifies
 
 The latest R1 delivery passed five exact local model qualification fixtures once each and completed one real marker demonstration. Two concurrent requests for the same token produced one child Run and one provider call. Four-language historical lookup, conflict rejection and current READ revocation were verified. The earlier failed qualification remains retained in the evidence history.
 
-Those results establish the recorded local synthetic-text scope. They do not establish general coding quality, production readiness, arbitrary Tool/MCP execution or autonomous end-to-end software delivery. The Virtual Office remains a synthetic presentation rather than a live control surface for these pilots. See the [R1 checkpoint](docs/implementation/R1-M1-checkpoint.md) for exact verification, operational stop state and custody limitations.
+Those results establish the recorded local synthetic-text scope. They do not establish general coding quality, production readiness, arbitrary Tool/MCP execution or autonomous end-to-end software delivery. Synthetic Office views remain separate from the actual read-only Run Monitor and local human-authored Task Brief. Task Brief validates documents; it does not approve or dispatch work. See the [R1 checkpoint](docs/implementation/R1-M1-checkpoint.md) for exact verification, operational stop state and custody limitations.
 
 ## Architecture direction
 
@@ -87,3 +87,5 @@ Verification is part of delivery. The latest R1 checkpoint records focused race 
 Contributions follow the [Development Constitution](DEVELOPMENT_CONSTITUTION.md), [contributor instructions](AGENTS.md) and [delivery-driven engineering policy](docs/governance/delivery-driven-engineering-policy.md). Work stays within a concrete approved scope, respects accepted architecture, preserves evidence and reports actual verification and remaining uncertainty.
 
 **NEXORA — Build with purpose. Govern with evidence.**
+
+Task Brief: see the [Task-M1 contract](docs/implementation/Task-M1-contract.md) and [checkpoint](docs/implementation/Task-M1-checkpoint.md).

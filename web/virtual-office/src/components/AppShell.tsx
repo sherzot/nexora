@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DemoNotice } from './DemoNotice';
 
 const navigation = [
+  { key: 'task-brief', href: '/#/task-brief', label: 'Task Brief', mark: '09' },
   { key: 'runs', href: '/monitor.html#/runs', label: 'Run Monitor', mark: '09' },
   { key: 'office', href: '#/office', label: 'Virtual Office', mark: '01' },
   { key: 'agents', href: '#/agents', label: 'Agent Directory', mark: '02' },
@@ -39,8 +40,8 @@ export function AppShell({ active, theme, reducedMotion, onTheme, children }: {
       <div className="sidebar-footer"><span className="workspace-monogram">N</span><div><strong>Design workspace</strong><span>Local demonstration</span></div></div>
     </aside>
     <div className="workspace-shell">
-      <header className="topbar"><div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{navigation.find((item) => item.key === active)?.label ?? 'Page not found'}</strong></div><div className="workspace-actions"><span className="workspace-tag">{active === 'runs' ? 'ACTUAL READ · SYNTHETIC WORKLOAD' : 'LOCAL · SYNTHETIC'}</span><button type="button" className="theme-toggle" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☾ Dark' : '☀ Light'}</button></div></header>
-      {active === 'runs' ? <p role="note">Actual retained Run data · Read-only · No execution controls</p> : <DemoNotice />}
+      <header className="topbar"><div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{navigation.find((item) => item.key === active)?.label ?? 'Page not found'}</strong></div><div className="workspace-actions"><span className="workspace-tag">{active === 'task-brief' ? 'HUMAN INPUT · LOCAL DOCUMENT' : active === 'runs' ? 'ACTUAL READ · SYNTHETIC WORKLOAD' : 'LOCAL · SYNTHETIC'}</span><button type="button" className="theme-toggle" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☾ Dark' : '☀ Light'}</button></div></header>
+      {active === 'task-brief' ? <p role="note">Human-authored brief · No Run or model call</p> : active === 'runs' ? <p role="note">Actual retained Run data · Read-only · No execution controls</p> : <DemoNotice />}
       <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="page-footer"><span>NEXORA · Local concept workspace</span><span>{active === 'runs' ? 'Owner-paired read-only backend' : 'No backend connected'}</span></footer>
     </div>
