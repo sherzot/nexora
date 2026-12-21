@@ -4,7 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const policy = Object.freeze([
-  Object.freeze({ name: '@rolldown/binding-darwin-arm64', version: '1.2.15', file: 'rolldown-binding.darwin-arm64.node', sha512: '81c1fc3fdeb99de0c0d6b9772d5785e106c7e33bf168af4f0b361c5fd1a997ce56eda3d40166b86496652fe93e57a8529479c7d4c9c3764817d99d098ea93753', allow: true }),
+  Object.freeze({ name: '@rolldown/binding-darwin-arm64', version: '1.2.18', file: 'rolldown-binding.darwin-arm64.node', sha512: 'd374a3805b5fbd525fec65bdf58255de4540fec63f429bf009215791dbc4630255d59d05d47bd72d3cae81a7deff04eb49322bb22cc2d1fca4b53c316f7600f1', allow: true }),
   Object.freeze({ name: 'lightningcss-darwin-arm64', version: '1.33.0', file: 'lightningcss.darwin-arm64.node', sha512: '2f5162a6dfd1daf492c026acb0c605adc06bc07ba359c31587280548fe78b7b928e11238a496ba75be29b04a29bb69384b584737c4282cbaef0ffa5b7e0276a4', allow: true }),
   // Identity/hash matching makes only this known optional denial non-fatal.
   Object.freeze({ name: 'fsevents', version: '2.3.3', file: 'fsevents.node', sha512: '5918ad5e690852dcd802a82ad48a2cc21dd49ed1b4b6f4770235e8961357932d0c56d903da0547f62cfd64b376bbbf9313d6d10806ba42d7f83b4cbedeaba872', allow: false }),

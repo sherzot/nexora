@@ -9,7 +9,7 @@ Owner-accepted [ADR-018](../../docs/adr/ADR-018-local-read-only-run-monitor.md) 
 - The existing qualified PostgreSQL container; no schema/role/image/container/network/volume creation. No model provider is needed.
 - Reviewed frontend dependencies and Node22.18.0. Use `scripts/guarded-build.cjs` only after checking identities; it denies network and admits exactly the recorded native artifacts.
 
-**The retained Vite8.3.5 dependency is flagged by [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). Do not start Vite dev/preview servers for this workflow.** Office serves admitted build bytes from Go and does not import or run Vite at serving time. This containment is not a patch or a general vulnerability waiver; exact dependency remediation/review remains separate.
+The subsequent [Vite remediation](../../docs/governance/Vite-critical-remediation.md) qualifies Vite8.3.7 with exact Rolldown1.2.18 and a zero-finding audit. Historical Office-M1 critical audit evidence is preserved. Continue the reviewed guarded-build/Go-static workflow; no Vite dev/preview or deployment permission is added.
 
 ## Private configuration
 

@@ -4,7 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { policy, inspectNative } = require('./native-guard.cjs');
-const lockHash = '304c48feb9c924a28aa7051bede55af07500e53e96b8a80f3a7d26fe363ccaf2';
+const lockHash = '4bfabd995028679886c84ebeb922dac79007fb8525d70ff8baceb1327d2c0afd';
 const sandbox = '/usr/bin/sandbox-exec';
 const profile = '(version 1) (allow default) (deny network*)';
 

@@ -10,6 +10,8 @@ Follow the [Delivery-Driven Engineering Policy](docs/governance/delivery-driven-
 
 ## Current authorized scope
 
+The owner explicitly authorizes the bounded Vite critical-finding security update, necessary dependency/native pin changes and tests, independent review and normal PR merge, while forbidding DB/Docker resource changes. See [Vite remediation](docs/governance/Vite-critical-remediation.md) for the exact finite scope and unchanged guard boundaries. Historical dependency pins and Office limits remain historical; this exception grants no execution/deployment or unrelated upgrade.
+
 The owner explicitly accepted ADR-018 and the Office-M1 contract on 2026-12-19, including fixed-scope local browser read delegation, implementation/tests, one actual read-only demonstration, verified feature publication/draft PR to main and conditional normal merge after genuine review/protections. Preserve earlier preparation language as history. Finite allowlist and all exclusions remain; no new model dispatch, SQL schema, dependency, Docker topology, deletion or deployment.
 
 Owner direction on 2026-12-19 starts Office-M1: connect Virtual Office to actual retained Run information. Current preparation is limited to Proposed ADR-018, its ADR-index link, Office-M1 contract/checkpoint and this scope record. Exact new browser read delegation requires owner acceptance under Constitution sections 3/9 before affected operational implementation. No new model dispatch, DB/Docker action, dependency or Git publication is authorized by this preparation. See [Office-M1 contract](docs/implementation/Office-M1-run-monitor-contract.md).

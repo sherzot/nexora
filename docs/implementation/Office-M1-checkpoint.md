@@ -1,5 +1,7 @@
 # Office-M1 checkpoint — verified release candidate
 
+Subsequent status: Office-M1 merged in PR #58. The separate [Vite remediation](../governance/Vite-critical-remediation.md) patches the dependency finding below; this checkpoint and its original FAIL remain historical evidence.
+
 Status: **Implemented, locally verified and independently reviewed for the accepted bounded workload**. This record precedes the authorized normal merge; exact head/main SHAs and observed publication outcome are retained externally and in GitHub. Owner explicitly accepted ADR-018, architecture/implementation/tests, actual read demonstration and conditional reviewed merge after the concrete proposal. Branch `codex/office-run-monitor-m1`, baseline main `bcdf20983342990ad9616f3514ac07909ad7d3c4`. [Contract](Office-M1-run-monitor-contract.md) and [ADR-018](../adr/ADR-018-local-read-only-run-monitor.md) retain the exact scope.
 
 ## Completed outcome
