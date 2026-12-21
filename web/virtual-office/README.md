@@ -1068,3 +1068,26 @@ model prompt. It covers unsafe URL rejection, no background requests, keyboard
 focus, opener/referrer isolation, empty console input, Office selection/history,
 mobile layout, address invalidation and route/reload cleanup. Previous model
 quality failures are not reclassified by this navigation verification.
+
+## Task Brief — human-authored local document
+
+Open `/#/task-brief` on the original network-denied document. Enter a title,
+objective, scope, exclusions, constraints and measurable acceptance criteria.
+Validate and export `nexora-task-brief-v1.json`; explicitly import it to continue.
+The 64 KiB version1 document preserves Unicode and literal text. Invalid imports
+leave the current draft untouched. Preview displays draft data, including invalid
+fields, and never represents approval or a Run.
+
+No autosave, browser persistence, backend, model call or execution is involved.
+Export before leaving: route exit discards the draft; reload/close has the
+browser's unsaved-change prompt. Reset/replacement asks for confirmation. Export
+requests a download and does not prove the browser saved it. Do not enter secrets.
+List editors use one item per line; acceptance entries have stable AC IDs. An
+imported list item's internal newlines remain intact until that list is edited.
+The monitor document links back to the original document before permitting input.
+
+[Contract](../../docs/implementation/Task-M1-contract.md) ·
+[Verification checkpoint](../../docs/implementation/Task-M1-checkpoint.md).
+Focused checks: `node --no-addons --test tests/task-brief.test.mjs`, typecheck,
+existing frontend regressions/fixture integrity, guarded build, and the exported
+static-browser journey in `tests/task-brief-browser.mjs`. No dev server is needed.

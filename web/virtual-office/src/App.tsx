@@ -1,3 +1,4 @@
+import { TaskBrief } from './views/TaskBrief';
 import { RunMonitor } from './views/RunMonitor';
 import { MissionWorkspace } from './views/MissionWorkspace';
 import { TaskWorkspace } from './views/TaskWorkspace';
@@ -15,9 +16,10 @@ import { TaskBoard } from './views/TaskBoard';
 import { ActivityTimeline } from './views/ActivityTimeline';
 import { WorkspaceOverview } from './views/WorkspaceOverview';
 
-type Route = { view: 'runs' | 'office' | 'agents' | 'agent' | 'tasks' | 'task' | 'mission' | 'activity' | 'workspace' | 'analytics' | 'collaboration' | 'unknown'; agentId?: string; taskId?: string; interactionId?: string };
+type Route = { view: 'task-brief' | 'runs' | 'office' | 'agents' | 'agent' | 'tasks' | 'task' | 'mission' | 'activity' | 'workspace' | 'analytics' | 'collaboration' | 'unknown'; agentId?: string; taskId?: string; interactionId?: string };
 function routeFromHash(hash: string): Route {
   const [path, query = ''] = (hash.replace(/^#/, '') || '/office').split('?');
+  if (path === '/task-brief') return { view: 'task-brief' };
   if (path === '/runs') return { view: 'runs' };
   if (path === '/office') return { view: 'office' };
   if (path === '/agents') return { view: 'agents' };
@@ -60,6 +62,7 @@ export default function App() {
   const active = route.view === 'agent' ? 'agents' : route.view === 'task' ? 'tasks' : route.view;
   let content;
   switch (route.view) {
+    case 'task-brief': content = window.location.pathname === '/' || window.location.pathname === '/index.html' ? <TaskBrief /> : <section><h1 id="page-title" tabIndex={-1}>Task Brief</h1><p>Use the original network-denied document for human input.</p><a className="primary-link" href="/#/task-brief">Open local Task Brief</a></section>; break;
     case 'runs': content = window.location.pathname === '/monitor.html' ? <RunMonitor /> : <section><h1 id="page-title" tabIndex={-1}>Run Monitor</h1><p>The synthetic document retains its network-denial policy.</p><a className="primary-link" href="/monitor.html#/runs">Open the owner-paired Run Monitor</a></section>; break;
     case 'office': content = <OfficeOverview dark={theme === 'dark'} reducedMotion={reducedMotion} />; break;
     case 'agents': content = <AgentDirectory />; break;
@@ -73,5 +76,5 @@ export default function App() {
     case 'workspace': content = <WorkspaceOverview theme={theme} onTheme={setTheme} reducedMotion={reducedMotion} onMotion={setReducedMotion} onReset={reset} />; break;
     default: content = <section className="empty-state"><p className="eyebrow">UNKNOWN LOCAL ROUTE</p><h1 id="page-title" tabIndex={-1}>This room is not on the map</h1><p>No demo view matches this address.</p><a className="primary-link" href="#/office">Return to the office</a></section>;
   }
-  return <AppShell key={resetVersion} active={active} theme={theme} reducedMotion={reducedMotion} onTheme={setTheme}>{route.view !== 'office' && route.view !== 'runs' && <SimulationControls />}<div key={`${route.view === 'office' || route.view === 'task' || route.view === 'mission' ? route.view : simulation.epoch}:${route.view}:${route.agentId ?? ''}:${route.taskId ?? ''}:${route.interactionId ?? ''}:${resetVersion}`} className="view-content">{content}</div></AppShell>;
+  return <AppShell key={resetVersion} active={active} theme={theme} reducedMotion={reducedMotion} onTheme={setTheme}>{route.view !== 'office' && route.view !== 'runs' && route.view !== 'task-brief' && <SimulationControls />}<div key={`${route.view === 'task-brief' || route.view === 'office' || route.view === 'task' || route.view === 'mission' ? route.view : simulation.epoch}:${route.view}:${route.agentId ?? ''}:${route.taskId ?? ''}:${route.interactionId ?? ''}:${resetVersion}`} className="view-content">{content}</div></AppShell>;
 }
