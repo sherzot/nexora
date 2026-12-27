@@ -188,6 +188,21 @@ type coordinator struct {
 	acceptanceBytes []byte
 }
 
+// BuildPrompt inserts exactly one canonical Brief into the frozen Q2 framing.
+func matchesPrompt(t, b, p []byte) bool {
+	built, e := BuildPrompt(t, b)
+	return e == nil && bytes.Equal(built, p)
+}
+func BuildPrompt(template, canonical []byte) ([]byte, error) {
+	marker := []byte("{{BRIEF_JSON}}")
+	if len(template) > 1536 || bytes.Count(template, marker) != 1 {
+		return nil, ErrInvalid
+	}
+	if len(canonical) > 4096 {
+		return nil, ErrInvalid
+	}
+	return bytes.Replace(template, marker, canonical, 1), nil
+}
 func hash(b []byte) string { v := sha256.Sum256(b); return hex.EncodeToString(v[:]) }
 func hashFile(path string) (string, error) {
 	f, e := os.Open(path)
@@ -528,7 +543,7 @@ func (c *coordinator) completed(slot string, t terminal) (Envelope, error) {
 		return env, ErrFrozen
 	}
 	prefix, e := os.ReadFile(filepath.Join(c.b.Acceptance.SourceRoot, "docs/implementation/plan-m1/prompt.txt"))
-	if e != nil || hash(prefix) != c.b.Acceptance.PromptSHA256 || !bytes.Equal(append(prefix, canonical...), prompt) {
+	if e != nil || hash(prefix) != c.b.Acceptance.PromptSHA256 || !matchesPrompt(prefix, canonical, prompt) {
 		return env, ErrFrozen
 	}
 	if slot != "D01" {
@@ -580,7 +595,7 @@ func (c *coordinator) completed(slot string, t terminal) (Envelope, error) {
 		return env, ErrFrozen
 	}
 	a := c.b.Acceptance
-	expected := Provenance{Model: Model, ManifestDigest: ManifestDigest, PromptVersion: "plan-m1-prompt/1", PromptSHA256: a.PromptSHA256, SchemaVersion: "plan-m1-plan/1", SchemaSHA256: a.SchemaSHA256, SourceTreeSHA256: a.SourceTreeSHA256, Slot: slot, InputTokens: *response.InputTokens, OutputTokens: *response.OutputTokens}
+	expected := Provenance{Model: Model, ManifestDigest: ManifestDigest, PromptVersion: "plan-m1-prompt/2", PromptSHA256: a.PromptSHA256, SchemaVersion: "plan-m1-plan/1", SchemaSHA256: a.SchemaSHA256, SourceTreeSHA256: a.SourceTreeSHA256, Slot: slot, InputTokens: *response.InputTokens, OutputTokens: *response.OutputTokens}
 	if env.Provenance != expected {
 		return env, ErrFrozen
 	}
@@ -842,7 +857,10 @@ func execute(ctx context.Context, root, slot, briefPath string, h jobHooks) (*En
 	if e != nil || len(prompt) > 1536 || hash(prompt) != c.b.Acceptance.PromptSHA256 {
 		return fail("prompt", ErrPreflight)
 	}
-	prompt = append(prompt, canonical...)
+	prompt, e = BuildPrompt(prompt, canonical)
+	if e != nil {
+		return fail("prompt", e)
+	}
 	ctx, cancel := context.WithTimeout(ctx, 120*time.Second)
 	defer cancel()
 	// Until a verified local counter is wired, production fails closed before any provider call.
@@ -903,7 +921,7 @@ func execute(ctx context.Context, root, slot, briefPath string, h jobHooks) (*En
 		return fail("plan", e)
 	}
 	a := c.b.Acceptance
-	env := Envelope{EnvelopeVersion: 1, SourceBrief: brief, SourceBriefCanonical: string(canonical), SourceBriefSHA256: hash(canonical), Plan: plan, Provenance: Provenance{Model: Model, ManifestDigest: ManifestDigest, PromptVersion: "plan-m1-prompt/1", PromptSHA256: a.PromptSHA256, SchemaVersion: "plan-m1-plan/1", SchemaSHA256: a.SchemaSHA256, SourceTreeSHA256: a.SourceTreeSHA256, Slot: slot, InputTokens: *r.InputTokens, OutputTokens: *r.OutputTokens}, Disposition: Disposition{Completion: "proposed", Effect: "response_observed"}}
+	env := Envelope{EnvelopeVersion: 1, SourceBrief: brief, SourceBriefCanonical: string(canonical), SourceBriefSHA256: hash(canonical), Plan: plan, Provenance: Provenance{Model: Model, ManifestDigest: ManifestDigest, PromptVersion: "plan-m1-prompt/2", PromptSHA256: a.PromptSHA256, SchemaVersion: "plan-m1-plan/1", SchemaSHA256: a.SchemaSHA256, SourceTreeSHA256: a.SourceTreeSHA256, Slot: slot, InputTokens: *r.InputTokens, OutputTokens: *r.OutputTokens}, Disposition: Disposition{Completion: "proposed", Effect: "response_observed"}}
 	result := encode(env)
 	if len(result) > 96*1024 {
 		return fail("envelope", ErrInvalid)

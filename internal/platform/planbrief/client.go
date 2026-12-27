@@ -135,7 +135,7 @@ func DecodeResponse(raw []byte) (Result, error) {
 		return out, ErrProtocol
 	}
 	allowed := map[string]bool{}
-	for _, k := range []string{"model", "created_at", "response", "done", "done_reason", "context", "total_duration", "load_duration", "prompt_eval_count", "prompt_eval_duration", "eval_count", "eval_duration"} {
+	for _, k := range []string{"model", "created_at", "response", "done", "done_reason", "context", "total_duration", "load_duration", "prompt_eval_count", "prompt_eval_duration", "prompt_eval_cached_count", "eval_count", "eval_duration"} {
 		allowed[k] = true
 	}
 	for k := range fields {
@@ -158,10 +158,13 @@ func DecodeResponse(raw []byte) (Result, error) {
 	if json.Unmarshal(fields["model"], &model) != nil || json.Unmarshal(fields["response"], &text) != nil || json.Unmarshal(fields["done_reason"], &reason) != nil || json.Unmarshal(fields["done"], &done) != nil || model != Model || !done || reason != "stop" || len([]byte(text)) > 16384 {
 		return out, ErrProtocol
 	}
-	for _, k := range []string{"prompt_eval_count", "eval_count", "total_duration", "load_duration", "prompt_eval_duration", "eval_duration"} {
+	for _, k := range []string{"prompt_eval_count", "prompt_eval_cached_count", "eval_count", "total_duration", "load_duration", "prompt_eval_duration", "eval_duration"} {
 		if v, ok := fields[k]; ok {
 			var n int64
 			if bytes.Equal(v, []byte("null")) || json.Unmarshal(v, &n) != nil || n < 0 {
+				return out, ErrProtocol
+			}
+			if k == "prompt_eval_cached_count" && n > 6144 {
 				return out, ErrProtocol
 			}
 			if k == "prompt_eval_count" {

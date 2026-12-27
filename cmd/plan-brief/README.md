@@ -33,3 +33,5 @@ outside temporary storage immediately. Do not run it as an automatic live retry.
 Focused verification uses the pinned Go1.27.5, offline readonly dependencies,
 package/race/architecture/vet/build gates. No DB or Docker action is required.
 No new dependency, model download, systemwide service or deployment is authorized.
+
+Latest Q2: codec/framing fixes passed tests; Q01 qualified, Q02 failed empty step acceptanceIDs and insufficient concrete CSV tests. Batch frozen, remaining cases/demo not run, PR61 merge blocked. Prior Q1 failure retained; no automatic retry or model substitution.

@@ -74,7 +74,7 @@ export async function importPlan(bytes: Uint8Array, current: Brief): Promise<Env
         throw Error('Plan: diagnostic source digest mismatch.');
     exact(v.provenance, ['model', 'manifestDigest', 'promptVersion', 'promptSha256', 'schemaVersion', 'schemaSha256', 'sourceTreeSha256', 'slot', 'inputTokens', 'outputTokens']);
     const p = v.provenance;
-    if (p.model !== 'qwen2.5-coder:1.5b' || p.manifestDigest !== 'd7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668' || p.promptVersion !== 'plan-m1-prompt/1' || p.schemaVersion !== 'plan-m1-plan/1' || typeof p.slot !== 'string' || !['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'D01'].includes(p.slot))
+    if (p.model !== 'qwen2.5-coder:1.5b' || p.manifestDigest !== 'd7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668' || (typeof p.promptVersion !== 'string' || !['plan-m1-prompt/1','plan-m1-prompt/2'].includes(p.promptVersion)) || p.schemaVersion !== 'plan-m1-plan/1' || typeof p.slot !== 'string' || !['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'D01'].includes(p.slot))
         throw Error('Plan: unknown provenance configuration.');
     for (const k of ['promptSha256', 'schemaSha256', 'sourceTreeSha256'])
         if (typeof p[k] !== 'string' || !/^[a-f0-9]{64}$/.test(p[k] as string))

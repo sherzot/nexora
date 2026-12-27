@@ -39,7 +39,7 @@ func testRoot(t *testing.T) (string, jobHooks) {
 	}
 	suiteBytes := encode(suite{Cases: cases})
 	os.WriteFile(filepath.Join(spec, "qualification-fixtures.json"), suiteBytes, 0600)
-	os.WriteFile(filepath.Join(spec, "prompt.txt"), []byte("Plan:\n"), 0600)
+	os.WriteFile(filepath.Join(spec, "prompt.txt"), []byte("Plan:\n{{BRIEF_JSON}}"), 0600)
 	root := filepath.Join(base, "batch")
 	if e = mkdir(root); e != nil {
 		t.Fatal(e)
@@ -52,7 +52,7 @@ func testRoot(t *testing.T) (string, jobHooks) {
 	if e = put(filepath.Join(root, "coordinator.lock"), nil); e != nil {
 		t.Fatal(e)
 	}
-	a := Acceptance{Version: 1, Root: root, SourceRoot: source, SourceTreeSHA256: strings.Repeat("1", 64), PromptSHA256: hash([]byte("Plan:\n")), SchemaSHA256: strings.Repeat("2", 64), SuiteSHA256: hash(suiteBytes), Model: Model, ManifestDigest: ManifestDigest}
+	a := Acceptance{Version: 1, Root: root, SourceRoot: source, SourceTreeSHA256: strings.Repeat("1", 64), PromptSHA256: hash([]byte("Plan:\n{{BRIEF_JSON}}")), SchemaSHA256: strings.Repeat("2", 64), SuiteSHA256: hash(suiteBytes), Model: Model, ManifestDigest: ManifestDigest}
 	if e = put(filepath.Join(root, "batch.json"), encode(batch{1, a, strings.Repeat("3", 64), slots})); e != nil {
 		t.Fatal(e)
 	}
@@ -622,7 +622,11 @@ func TestOwnedCounterDiagnostic(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	exact := string(append(prompt, brief...))
+	built, e := BuildPrompt(prompt, brief)
+	if e != nil {
+		t.Fatal(e)
+	}
+	exact := string(built)
 	count, e := counter.Count(ctx, exact)
 	if e != nil {
 		t.Fatal(e)
@@ -641,5 +645,17 @@ func TestOwnedCounterDiagnostic(t *testing.T) {
 	closed = true
 	if e = put(output, encode(map[string]any{"stage": "TOKENIZE_ONLY_OBSERVATION_NOT_QUALIFICATION", "pid": counter.PID, "socket": counter.Socket, "log": counter.LogPath, "count": count, "promptSha256": hash([]byte(exact)), "generationPosts": 0, "ownedChildStopped": true})); e != nil {
 		t.Fatal(e)
+	}
+}
+
+func TestQ2ExactFraming(t *testing.T) {
+	template := []byte("<|im_start|>user\n{{BRIEF_JSON}}<|im_end|>\n<|im_start|>assistant\n")
+	b := []byte("{\"title\":\"日本語 O‘zbek {{BRIEF_JSON}}\"}\n")
+	got, e := BuildPrompt(template, b)
+	if e != nil || !strings.Contains(string(got), string(b)) || !strings.HasSuffix(string(got), "<|im_start|>assistant\n") {
+		t.Fatal(string(got), e)
+	}
+	if _, e = BuildPrompt([]byte("{{BRIEF_JSON}}{{BRIEF_JSON}}"), b); e == nil {
+		t.Fatal("multiple insertion sites")
 	}
 }

@@ -119,3 +119,26 @@ SkyDive's approved exact local count and generation-header revisions remain cont
 Counter evidence records are version2, kind counter-parity or counter-startup, status PASS only after actual authorized diagnostic observation and independent review. Exact fields bind helper/model/runtime hashes, addSpecial=true, parseSpecial=true, rawPrompt=true, maxRuntimeOverhead512, CPUOnly/noWarmup/fitDisabled/privateSocket/peerPidVerified=true, observedPromptEvaluations=0 and observedGeneratedTokens=0, plus sourceEvidence artifact paths/hashes. Static-source-only evidence is NOT a runtime PASS and cannot initialize a live batch.
 
 A source-supported, fixed-flag diagnostic helper startup/tokenize-only observation may precede live root initialization, without generation. It must bind the owned child, all runtime artifacts, exact model, actual CPU-only selection and private UDS peer PID, and retain startup/count/stop records. Unexpected evaluation, identity or cleanup failure closes this prerequisite. The production counter starts lazily only after attempt registration and v2 checks, counts the same prompt once, and closes/waits for its owned helper BEFORE provider metadata/send-intent/generation. Any start/count/close error fails not_sent and freezes the attempt; no fallback or silent repair. Socket directories/logs are retained; no filesystem resource deletion is added.
+
+## Owner-approved Plan-M1-Q2 amendment
+
+Owner explicitly approved Q2: retain old FAIL/frozen root, fix codec and prompt,
+new exact source/acceptance/root, five qualifications once each then one conditional
+real demonstration and reviewed PR61 merge. DB/Docker unchanged. Old root is never
+reset or dispatched. First Q2 failure/uncertainty stops the fresh batch.
+
+Optional provider prompt_eval_cached_count is accepted only as an integer0..6144;
+null, negative, fractional, string or overflow reject. It remains separate from
+required observed usage; no missing value becomes zero and no unverified cache
+arithmetic is imposed.
+
+Prompt version plan-m1-prompt/2 is exact committed UTF8 prompt.txt, containing one
+literal {{BRIEF_JSON}} marker. Replace it once with full canonical Brief bytes;
+no second interpolation of user data. File bytes include fixed Qwen system/user/
+assistant framing. Raw=true and parse_special/add_special=true counting remain;
+full framed prompt is counted by the same pinned tokenizer. No hidden provider
+chat template. Fixed template<=1536bytes and Brief<=4096bytes; count<=5632,
+overhead512/output2048/context8192. No literal example plan or ellipsis placeholders.
+Schema/fixtures and independent semantic rubric unchanged. Source/material and
+retained-record validation use this same exact builder. Imported historical v1
+packages remain untrusted review documents; new generation provenance uses v2.

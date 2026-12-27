@@ -1101,3 +1101,5 @@ authenticated. Draft edits/reset/Brief import clear the attached plan. Text stay
 inert; no network/provider/backend/persistence or execution approval is added.
 The actual Plan-M1 Q01 failed protocol and quality gates; this view is not proof
 of successful model planning. See [checkpoint](../../docs/implementation/Plan-M1-checkpoint.md).
+
+Latest Q2: codec/framing fixes passed tests; Q01 qualified, Q02 failed empty step acceptanceIDs and insufficient concrete CSV tests. Batch frozen, remaining cases/demo not run, PR61 merge blocked. Prior Q1 failure retained; no automatic retry or model substitution.

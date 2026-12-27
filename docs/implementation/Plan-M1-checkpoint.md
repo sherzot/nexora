@@ -1,3 +1,10 @@
+# Latest stop — Q2 Q01 PASS, Q02 FAIL/FROZEN; merge blocked
+
+Owner-approved Q2 codec/prompt revision is implemented. New root only: Q01 passed
+machine and independent semantic gates; Q02 failed schema. Q03–Q05/D01 not run.
+Provider stopped normally, host keys unchanged, no DB/Docker change. PR61 remains
+draft. Older Q1 FAIL and all historical text below are preserved.
+
 # Current stop state — Plan-M1 accepted, qualification FAIL/FROZEN
 
 Counter/preflight integration and reviewed implementation are retained. Q01 was
@@ -119,3 +126,34 @@ optional cached-count field only as a bounded nonnegative integer and avoiding
 literal-placeholder echo, with exact reviewed input/framing/quality criteria.
 Requires owner approval/new source+acceptance/root and fresh once-only qualification.
 No model substitution, old slot reuse, silent prompt fix or further call is implied.
+
+## Q2 observed result and next boundary
+
+Optional prompt_eval_cached_count strict0..6144 and exact Qwen prefix/Brief/suffix
+builder added; fixed template1251bytes, promptVersion2, no placeholder example.
+Same builder is used for dispatch, retained material verification and diagnostic.
+Only fixture promptVersion metadata changed; semantic rubrics/case content stayed.
+Old Q1 source/root/rawFAIL remain immutable. Fresh source/acceptance/root initialized.
+
+PASS: focused Go race/architecture, vet, non-live full Go suite (Live/Integration
+excluded), TypeScript,53 focused frontend tests,133 full frontend tests, fixture
+integrity and guarded build(2 native loads/1 expected denial). One TypeScript
+narrowing issue/wrong-workdir correction was retained before finalPASS. Existing
+renderer chunk warning remains. No new dependency or DB/Docker command.
+
+Q2 Q01: exactly1POST, prompt437/output456 tokens, machinePASS/WAIT_REVIEW then
+independent3/3 rubricPASS, exact report provisioned under coordinator lock+fsync.
+Concrete reset and keyboard/focus work, bothACIDs, proposed-only disposition.
+Q2 Q02: exactly1POST, prompt493/output617, response_observed, planFAIL/FROZEN.
+S02/S03/S05/S06 acceptanceIDs=[] violates min1. Additional independent rubricFAIL:
+no explicit filtered-row comparison, comma/quote/newline escaping roundtrip or
+keyboard download test; deliverables too generic. No DB/upload/background scope
+violation proved; backend role alone is not forbidden by this case. Raw response
+and frozen root retained. No silent schema relaxation, prompt repair or retry.
+
+P06/P07 remain unclosed; no conditional real demonstration/browser journey or merge.
+Owned provider stopped with no forced kill and unchanged keys. Fresh-root archive,
+source/tool hashes, all invocations/reviews and test logs are in central plan-m1-q2.
+After two failed batches, reassess model suitability/structured-planning strategy
+through a separately approved concrete batch; do not automatically run a third
+prompt cycle or substitute/download a model. Source remains reviewable in draftPR61.

@@ -156,3 +156,17 @@ func TestCounterUnexpectedExitBlocksCompletion(t *testing.T) {
 		t.Fatal("unexpected helper exit acknowledged")
 	}
 }
+
+func TestQ2CachedCountIsOptionalStrictAndBounded(t *testing.T) {
+	base := `{"model":"` + Model + `","response":"{}","done":true,"done_reason":"stop","prompt_eval_count":10,"eval_count":2`
+	for _, v := range []string{"0", "6144"} {
+		if _, e := DecodeResponse([]byte(base + `,"prompt_eval_cached_count":` + v + `}`)); e != nil {
+			t.Fatal(v, e)
+		}
+	}
+	for _, v := range []string{"null", "-1", "6145", "1.5", "\"0\""} {
+		if _, e := DecodeResponse([]byte(base + `,"prompt_eval_cached_count":` + v + `}`)); e == nil {
+			t.Fatal("accepted", v)
+		}
+	}
+}
