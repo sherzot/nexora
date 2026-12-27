@@ -89,3 +89,7 @@ Contributions follow the [Development Constitution](DEVELOPMENT_CONSTITUTION.md)
 **NEXORA — Build with purpose. Govern with evidence.**
 
 Task Brief: see the [Task-M1 contract](docs/implementation/Task-M1-contract.md) and [checkpoint](docs/implementation/Task-M1-checkpoint.md).
+
+Plan-M1 engineering-plan generation remains **unqualified/blocked after Q01**. Counter integration and offline plan review are implemented; see the [Plan-M1 checkpoint](docs/implementation/Plan-M1-checkpoint.md). No autonomous execution or planning-quality PASS is implied.
+
+Latest Q2: codec/framing fixes passed tests; Q01 qualified, Q02 failed empty step acceptanceIDs and insufficient concrete CSV tests. Batch frozen, remaining cases/demo not run, PR61 merge blocked. Prior Q1 failure retained; no automatic retry or model substitution.

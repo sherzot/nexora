@@ -80,3 +80,7 @@ The intended reasoning chain is ADR-001 → ADR-002 → ADR-003 → ADR-004 → 
 ## Proposed Office observation boundary
 
 [ADR-018 — Local read-only Run monitor](ADR-018-local-read-only-run-monitor.md) is **Accepted for exact Office-M1 scope**, with explicit owner approval on 2026-12-19 covering architecture, implementation, tests and conditional reviewed merge. Earlier preparation status is historical. See [Office-M1](../implementation/Office-M1-run-monitor-contract.md).
+
+## Proposed bounded engineering-plan utility
+
+[ADR-019 — Bounded local engineering-plan generation](ADR-019-bounded-local-engineering-plan.md) is **Accepted for exact Plan-M1 scope by explicit owner direction**. Implementation/tests, conditional qualification/demo and reviewed PR merge are authorized; earlier preparation paragraph below is historical. Owner initially authorized preparation of its [protocol](../implementation/Plan-M1-contract.md), [finite allowlist](../implementation/Plan-M1-file-allowlist.md) and qualification fixtures only. No model/DB/Docker or implementation activation follows from this entry.

@@ -32,6 +32,9 @@ func TestImplementedDependencyDirection(t *testing.T) {
 	const module = "github.com/sherzot/nexora/"
 	// Only the executable composes these two independent technical packages.
 	allowed := map[string]map[string]bool{
+		// ADR-019 owner-local planning utility: standard library only, no DB/Runtime/monitor edge.
+		"internal/platform/planbrief": {},
+		"cmd/plan-brief":              {module + "internal/platform/planbrief": true},
 		// ADR-018 read-only adapter; no direct DB/provider or generic execution edge.
 		"internal/platform/runmonitor": {module + "internal/inference": true, module + "internal/platform/r1pilot": true, module + "internal/platform/localpeer": true},
 		"cmd/run-monitor":              {module + "internal/platform/runmonitor": true, module + "internal/platform/r1pilot": true},
