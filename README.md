@@ -89,3 +89,5 @@ Contributions follow the [Development Constitution](DEVELOPMENT_CONSTITUTION.md)
 **NEXORA — Build with purpose. Govern with evidence.**
 
 Task Brief: see the [Task-M1 contract](docs/implementation/Task-M1-contract.md) and [checkpoint](docs/implementation/Task-M1-checkpoint.md).
+
+Plan-M1 engineering-plan generation remains **unqualified/blocked after Q01**. Counter integration and offline plan review are implemented; see the [Plan-M1 checkpoint](docs/implementation/Plan-M1-checkpoint.md). No autonomous execution or planning-quality PASS is implied.

@@ -10,6 +10,10 @@ Follow the [Delivery-Driven Engineering Policy](docs/governance/delivery-driven-
 
 ## Current authorized scope
 
+The owner explicitly accepted ADR-019 and exact Plan-M1 contract: allowlisted implementation/tests, five once-only qualifications then one conditional demonstration, independent review and normal PR merge. Artifact/tokenizer/context/quality gates remain fail-closed. No DB/Docker resource changes; only prepare a Docker grouping plan. Existing R1 and browser dispatch authority remains unchanged.
+
+The owner authorizes Plan-M1 preparation only: [Proposed ADR-019](docs/adr/ADR-019-bounded-local-engineering-plan.md), [exact contract](docs/implementation/Plan-M1-contract.md), [file allowlist](docs/implementation/Plan-M1-file-allowlist.md) and static qualification fixtures. No model call, implementation activation, DB/Docker action or Git publication is authorized by this preparation. Exact owner architecture acceptance remains required; do not widen R1 or browser authority.
+
 The owner approved [Task-M1](docs/implementation/Task-M1-contract.md): finite frontend task-brief implementation, tests/browser demonstration, review and normal PR merge. No DB/Docker resource changes, new dependencies, model calls or backend authority.
 
 The owner explicitly authorizes the bounded Vite critical-finding security update, necessary dependency/native pin changes and tests, independent review and normal PR merge, while forbidding DB/Docker resource changes. See [Vite remediation](docs/governance/Vite-critical-remediation.md) for the exact finite scope and unchanged guard boundaries. Historical dependency pins and Office limits remain historical; this exception grants no execution/deployment or unrelated upgrade.

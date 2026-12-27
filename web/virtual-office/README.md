@@ -1091,3 +1091,13 @@ The monitor document links back to the original document before permitting input
 Focused checks: `node --no-addons --test tests/task-brief.test.mjs`, typecheck,
 existing frontend regressions/fixture integrity, guarded build, and the exported
 static-browser journey in `tests/task-brief-browser.mjs`. No dev server is needed.
+
+## Proposed plan review — Plan-M1
+
+Task Brief can import a strict version1 plan envelope tied to the full current
+canonical Brief and export the original bytes. It checks plan fields/DAG/AC
+coverage and diagnostic source hash; imported provenance is self-reported, not
+authenticated. Draft edits/reset/Brief import clear the attached plan. Text stays
+inert; no network/provider/backend/persistence or execution approval is added.
+The actual Plan-M1 Q01 failed protocol and quality gates; this view is not proof
+of successful model planning. See [checkpoint](../../docs/implementation/Plan-M1-checkpoint.md).

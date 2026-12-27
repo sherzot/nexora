@@ -33,7 +33,7 @@ export const exportBrief = (v: unknown) => JSON.stringify(validateBrief(v), null
 
 // Schema-local JSON parser: bounded input/depth and duplicate decoded keys reject
 // before JSON.parse can silently discard information. No executable evaluation.
-function strictJSON(source: string): unknown {
+export function strictJSON(source: string, maxDepth = 4): unknown {
   let i = 0;
   const space = () => { while (/[\x20\t\r\n]/.test(source[i] ?? '') && i < source.length) i++; };
   const string = (): string => {
@@ -42,7 +42,7 @@ function strictJSON(source: string): unknown {
     i += match[0].length; return JSON.parse(match[0]) as string;
   };
   const value = (depth: number): void => {
-    if (depth > 4) throw Error('JSON: nesting exceeds Task Brief structure.');
+    if (depth > maxDepth) throw Error('JSON: nesting exceeds Task Brief structure.');
     space(); const c = source[i];
     if (c === '"') { string(); return; }
     if (c === '{' || c === '[') {
